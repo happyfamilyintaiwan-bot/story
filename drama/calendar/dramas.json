@@ -96,8 +96,8 @@
       "episodesConfirmed": true,
       "tz": "+09:00",
       "time": "25:29",
-      "status": "airing",
-      "lastChecked": "2026-10-25",
+      "status": "ended",
+      "lastChecked": "2026-12-02",
       "platforms": [
         {
           "id": "mbs",
@@ -109,7 +109,7 @@
           "phases": [
             {
               "from": "2026-10-08",
-              "to": "2026-10-22",
+              "to": "2026-11-26",
               "perDay": 1,
               "days": [
                 4
