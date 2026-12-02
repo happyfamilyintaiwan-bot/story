@@ -5,6 +5,7 @@
 4. story 首頁「追劇日曆」區的劇清單（播出中、即將開播的前 4 部）
 5. 清單上的大結局日（由 _tools/summary.js 用 calendar.js 同一套算法算，需要 node）
 6. 三語頁的「本頁更新日」與 WebApplication JSON-LD（dateModified 跟著 dramas.json 的 updated）
+7. sitemap.xml 裡三語頁的 lastmod（同 dramas.json 的 updated）
 用法：在 story 資料夾執行  python3 drama/calendar/_tools/sync.py
 （_tools 底線開頭，GitHub Pages 不會公開）
 """
@@ -128,3 +129,14 @@ for d in live:
 s = put(s, 'dc-home', '\n    <ul>\n      ' + '\n      '.join(lis) + '\n    </ul>\n    ')
 open(hub, 'w', encoding='utf-8').write(s)
 print('✅ story 首頁追劇日曆', len(lis), '部')
+
+# sitemap.xml：三語計算機頁的 lastmod 跟著 dramas.json 的 updated
+smp = os.path.join(ROOT, 'sitemap.xml')
+s = open(smp, encoding='utf-8').read()
+n = 0
+for prefix in ('', 'en/', 'ja/'):
+    pat = re.compile(r'(<loc>%s</loc>\s*<lastmod>)[^<]*(</lastmod>)' % re.escape(BASE + prefix))
+    s, k = pat.subn(lambda m: m.group(1) + data['updated'] + m.group(2), s)
+    n += k
+open(smp, 'w', encoding='utf-8').write(s)
+print('✅ sitemap lastmod', n, '頁')
