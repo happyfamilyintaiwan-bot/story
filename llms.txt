@@ -7,7 +7,7 @@
 
 ## 工具
 
-- [追劇日曆計算機](https://story.knittinghiyori.com/drama/calendar/): 選一部劇或自己輸入，算出每天更新第幾集、各平台進度與大結局日，可加到行事曆；每週新增一部正在播的劇（[日本語](https://story.knittinghiyori.com/drama/calendar/ja/)、[English](https://story.knittinghiyori.com/drama/calendar/en/)）
+- [追劇日曆計算機](https://story.knittinghiyori.com/drama/calendar/): 輸入開播日、總集數與更新頻率，算出任何劇（陸劇、韓劇、日劇）每天更新第幾集、會員與非會員進度與大結局日；常見播法一鍵套用，可下載 .ics 加到行事曆；附完結陸劇、日劇的實際排程當範例（[日本語](https://story.knittinghiyori.com/drama/calendar/ja/)、[English](https://story.knittinghiyori.com/drama/calendar/en/)）
 
 ## 劇集與原著小說（互動頁）
 
