@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-12",
+  "updated": "2026-12-02",
   "dramas": [
     {
       "id": "where-the-mask-ends",
@@ -8,11 +8,12 @@
         "en": "Where the Mask Ends",
         "ja": "嫁金釵"
       },
+      "kind": "cn",
       "episodes": 30,
       "episodesConfirmed": true,
       "tz": "+08:00",
-      "status": "airing",
-      "lastChecked": "2026-10-29",
+      "status": "ended",
+      "lastChecked": "2026-12-02",
       "skip": [
         "2026-11-04",
         "2026-11-05",
@@ -92,6 +93,7 @@
         "en": "Welcome Back, First Love",
         "ja": "おかえり、初恋。"
       },
+      "kind": "jp",
       "episodes": 8,
       "episodesConfirmed": true,
       "tz": "+09:00",
@@ -115,13 +117,7 @@
                 4
               ]
             }
-          ],
-          "after": {
-            "perDay": 1,
-            "days": [
-              4
-            ]
-          }
+          ]
         }
       ],
       "articles": {
@@ -138,11 +134,12 @@
         "en": "When I Meet the Moon",
         "ja": "折月亮"
       },
+      "kind": "cn",
       "episodes": 27,
       "episodesConfirmed": true,
       "tz": "+08:00",
-      "status": "airing",
-      "lastChecked": "2026-11-12",
+      "status": "ended",
+      "lastChecked": "2026-12-02",
       "skip": [
         "2026-11-16",
         "2026-11-17"

@@ -16,7 +16,7 @@
 <!-- Google AdSense（只有手動廣告：不帶 ?client=） -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})});</script>
-<meta name="spec-version" content="core-v1.7/story-v1.3.1">
+<meta name="spec-version" content="core-v1.11.1/story-v1.3.1">
 <!-- GA4（故事站標準追蹤） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
@@ -29,8 +29,8 @@
 <script src="/hy-story.js"></script>
 <script>gtag("set",{content_group:"story",work:"drama-calendar",page_lang:"ja",page_title:"追劇|追劇日曆計算機|schedule calculator"});</script>
 
-<title>中国・日本ドラマ配信スケジュール計算｜何話まで？最終回はいつ？</title>
-<meta name="description" content="中国ドラマも日本ドラマも。作品を選ぶか、配信開始日と話数を入力するだけ。毎日何話まで見られるか、VIP と Netflix の違い、最終回の日付がすぐわかり、Google カレンダーにも追加できます。">
+<title>ドラマ配信スケジュール計算｜配信開始日と話数で、毎日何話まで・最終回はいつ</title>
+<meta name="description" content="配信開始日・全話数・配信パターンを入れるだけで、見ているドラマが毎日何話まで見られるか、VIP との差、最終回の日付がわかります。中国・韓国・日本ドラマのよくある配信パターンをワンタップで入力でき、.ics でカレンダーにも追加できます。">
 <link rel="canonical" href="https://story.knittinghiyori.com/drama/calendar/ja/">
 <link rel="alternate" hreflang="zh-Hant" href="https://story.knittinghiyori.com/drama/calendar/">
 <link rel="alternate" hreflang="ja" href="https://story.knittinghiyori.com/drama/calendar/ja/">
@@ -38,7 +38,7 @@
 <link rel="alternate" hreflang="x-default" href="https://story.knittinghiyori.com/drama/calendar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ドラマ配信スケジュール計算｜最終回はいつ？">
-<meta property="og:description" content="ドラマを選ぶか自分で入力して、配信日と最終回をカレンダーで確認。">
+<meta property="og:description" content="配信開始日と話数を入れて、配信日と最終回をカレンダーで確認。">
 <meta property="og:url" content="https://story.knittinghiyori.com/drama/calendar/ja/">
 <meta property="og:image" content="https://story.knittinghiyori.com/drama/calendar/og.jpg">
 <meta property="og:locale" content="ja_JP">
@@ -49,17 +49,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!--dc-font:start--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&amp;display=swap&amp;text=%E3%80%81%E3%80%82%E3%81%82%E3%81%84%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8F%E3%81%AE%E3%81%BB%E3%82%88%E3%82%8A%E3%82%8B%E3%82%B1%E3%82%B8%E3%82%B9%E3%83%89%E3%83%9E%E3%83%A5%E3%83%A9%E3%83%AB%E3%83%BC%E4%B8%AD%E4%BA%AE%E4%BD%BF%E4%BF%A1%E5%88%9D%E5%95%8F%E5%AB%81%E6%81%8B%E6%8A%98%E6%8E%B2%E6%96%B9%E6%9C%88%E7%89%B9%E7%AE%97%E8%A8%88%E8%B3%AA%E8%BC%89%E9%85%8D%E9%87%91%E9%87%B5%E9%9B%86"><!--dc-font:end-->
-<link rel="stylesheet" href="/drama/calendar/calendar.css?v=2">
+<!--dc-font:start--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&amp;display=swap&amp;text=%E3%80%81%E3%80%82%E3%81%82%E3%81%84%E3%81%88%E3%81%8A%E3%81%8B%E3%81%8F%E3%81%97%E3%81%9F%E3%81%AE%E3%81%BB%E3%82%88%E3%82%8A%E3%82%8B%E3%82%B1%E3%82%B8%E3%82%B9%E3%83%89%E3%83%9E%E3%83%A5%E3%83%A9%E3%83%AB%E3%83%BC%E4%BA%86%E4%BA%AE%E4%BD%BF%E4%BE%8B%E4%BF%A1%E5%88%9D%E5%95%8F%E5%AB%81%E6%81%8B%E6%8A%98%E6%96%B9%E6%9C%88%E7%89%B9%E7%AE%97%E7%B5%82%E8%A8%88%E8%B3%AA%E9%85%8D%E9%87%91%E9%87%B5%E9%9B%86%EF%BC%9A"><!--dc-font:end-->
+<link rel="stylesheet" href="/drama/calendar/calendar.css?v=3">
+<!--dc-app-ld:start-->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ドラマ配信スケジュール計算","url":"https://story.knittinghiyori.com/drama/calendar/ja/","applicationCategory":"EntertainmentApplication","operatingSystem":"All","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "ドラマ配信スケジュール計算", "url": "https://story.knittinghiyori.com/drama/calendar/ja/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "All", "inLanguage": "ja", "dateModified": "2026-12-02", "featureList": ["配信開始日・全話数・1回の配信話数・曜日を入れて、どのドラマでも毎日の配信話数と最終回を計算", "中国ドラマ配信 VIP、衛星テレビ、韓国ドラマ、日本ドラマ・アニメの配信パターンをワンタップで入力", "休止日や無料会員の遅れも計算し、会員と無料会員を分けて表示", "配信終了した中国・日本ドラマの実例と、同じ配信パターンのワンタップ入力", ".ics カレンダーのダウンロードと、最終回の Google カレンダー追加", "入力内容つきの共有リンク"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "編織日和 Knitting Hiyori", "url": "https://knittinghiyori.com/"}}
 </script>
+<!--dc-app-ld:end-->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Story.","item":"https://story.knittinghiyori.com/"},{"@type":"ListItem","position":2,"name":"ドラマ配信スケジュール計算","item":"https://story.knittinghiyori.com/drama/calendar/ja/"}]}
 </script>
 <!--dc-faq-ld:start-->
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "日本ではいつ見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "中国の配信日と日本の配信日は違うことが多いです。日本の配信先は公式発表を確認できたものだけ掲載しています。載っていない場合は、中国の配信日を目安にしてください。"}}, {"@type": "Question", "name": "グレーの日付は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式スケジュールがまだ出ていない日です。直近の配信ペースから当サイトが推定しています。休止や追加配信があれば、公式発表にあわせて更新します。先に情報を知った場合は「推定を調整」で、配信話数・休止日・有料先行を自分で変えられます。"}}, {"@type": "Question", "name": "VIP と一般会員で進み方が違うのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "中国の配信サービスでは、上位会員ほど先に見られる仕組みがあります。配信先のボタンを切り替えると、それぞれ何話まで見られるかがわかります。"}}, {"@type": "Question", "name": "カレンダーに追加したあと、日程が変わったら？", "acceptedAnswer": {"@type": "Answer", "text": "自動では更新されません。このページでもう一度ダウンロードしてください。登録は不要です。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "初めてで、何を入れればいいかわかりません", "acceptedAnswer": {"@type": "Answer", "text": "よくある配信パターン（例：「中国ドラマ配信 VIP」）をタップして、配信開始日と全話数を入れれば計算できます。くわしい例を見たいときは「例を見る」で配信終了ドラマを選び、「この配信パターンで計算する」を押して日付と話数を直してください。"}}, {"@type": "Question", "name": "日本ではいつ見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "中国の配信日と日本の配信日は違うことが多いです。日本の配信サービスで見ている場合は、その配信開始日と曜日を入れて計算してください。"}}, {"@type": "Question", "name": "計算した日付は正確ですか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した配信開始日・話数・配信パターンどおりに計算するので、予定どおり配信されれば正確です。急な休止や追加配信があったら、休止日を足すか配信話数を変えて計算し直してください。例のドラマは公式スケジュールどおり最終回まで載せています。"}}, {"@type": "Question", "name": "VIP と一般会員で進み方が違うのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "中国の配信サービスでは、上位会員ほど先に見られる仕組みがあります。「無料会員は何話遅れ」に差を入れると、会員と無料会員の2本に分かれて切り替えられます。例の『嫁金釵』では Youku SVIP・VIP・Netflix の違いが見られます。"}}, {"@type": "Question", "name": "中国・韓国・日本のドラマはふつうどう配信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "中国の配信サービスは初回に3〜4話、その後は毎日1〜2話が多く、SVIP や VIP は無料会員より数話先に見られます。衛星テレビは毎晩2話で、金・土は休む局もあります。韓国ドラマは週2日・各1話、日本のドラマとアニメは週1話が一般的です。「見ているドラマを入力」にこのパターンがあるので、タップして実際の数字に直すだけで使えます。"}}, {"@type": "Question", "name": "超点（有料先行）とは？", "acceptedAnswer": {"@type": "Answer", "text": "中国の配信サービスの追加購入です。VIP 会員がもう一度料金を払うと、まだ配信日が来ていない話を先に見られます。放送の後半に最終回まで一気に解放されることが多いです。例の『折月亮』のカレンダーに解放日が出ています。"}}, {"@type": "Question", "name": "カレンダーに追加したあと、日程が変わったら？", "acceptedAnswer": {"@type": "Answer", "text": "自動では更新されません。.ics は配信日ごとに1件で、登録は不要です。Google カレンダーのボタンは最終回の日だけを追加します。日程が変わったら共有リンクからこのページを開き、直してもう一度ダウンロードしてください。"}}]}
 </script>
 <!--dc-faq-ld:end-->
 </head>
@@ -78,16 +80,13 @@
 <main>
 <section data-sec="tool">
 <h1>ドラマ配信スケジュール計算</h1>
-<p class="dc-lead">中国ドラマも日本の深夜ドラマも。今日は何話まで見られる？最終回はいつ？作品を選ぶだけで、配信日がカレンダーでわかります。</p>
+<p class="dc-lead">配信開始日・全話数・配信パターンを入れると、見ているドラマが毎日何話まで見られるか、最終回はいつかがわかります。中国ドラマも韓国ドラマも日本ドラマも使えます。入れ方に迷ったら、下の配信終了ドラマの例を見てください。</p>
 
 <div class="dc-app" id="dc-app">
-  <div class="dc-row" id="dc-pick-row">
-    <label for="dc-pick">ドラマ</label>
-    <select id="dc-pick" data-interact="select_drama"><option value="">ドラマを選ぶ</option></select>
-  </div>
-  <details class="dc-manual" id="dc-manual-box">
-    <summary data-interact="manual_open">リストにない場合は自分で入力</summary>
+  <details class="dc-manual" id="dc-manual-box" open>
+    <summary data-interact="manual_open">見ているドラマを入力</summary>
     <form class="dc-form" id="dc-manual" novalidate>
+      <div class="full dc-presets" id="dc-presets" role="group" aria-labelledby="dc-preset-h"><p class="dc-preset-h" id="dc-preset-h">よくある配信パターン（タップで入力）：</p><button type="button" class="dc-chip" data-preset="cn_vip" data-interact="preset_cn_vip" aria-pressed="false">中国ドラマ配信 VIP</button><button type="button" class="dc-chip" data-preset="cn_tv" data-interact="preset_cn_tv" aria-pressed="false">中国ドラマ 衛星テレビ</button><button type="button" class="dc-chip" data-preset="kr" data-interact="preset_kr" aria-pressed="false">韓国ドラマ</button><button type="button" class="dc-chip" data-preset="jp" data-interact="preset_jp" aria-pressed="false">日本ドラマ・アニメ</button><p class="dc-preset-note" id="dc-preset-note" role="status" hidden></p></div>
       <label class="full">タイトル（任意）<input type="text" id="dc-m-title" maxlength="40" autocomplete="off"></label>
       <label>配信開始日<input type="date" id="dc-m-start" required></label>
       <label>全話数<input type="number" id="dc-m-eps" min="1" max="500" inputmode="numeric" required></label>
@@ -97,9 +96,16 @@
         <label><input type="checkbox" name="wd" value="1" checked>月</label><label><input type="checkbox" name="wd" value="2" checked>火</label><label><input type="checkbox" name="wd" value="3" checked>水</label><label><input type="checkbox" name="wd" value="4" checked>木</label><label><input type="checkbox" name="wd" value="5" checked>金</label><label><input type="checkbox" name="wd" value="6" checked>土</label><label><input type="checkbox" name="wd" value="0" checked>日</label>
       </fieldset>
       <label>配信時刻（任意）<input type="time" id="dc-m-time"></label>
+      <label>無料会員は何話遅れ（任意）<input type="number" id="dc-m-behind" min="0" max="50" inputmode="numeric" placeholder="0"></label>
+      <div class="full dc-skip-row"><label>休止日（任意）<input type="date" id="dc-m-skip"></label><button class="dc-btn ghost" type="button" id="dc-m-skip-add" data-interact="manual_skip">休止日を追加</button></div>
+      <ul class="dc-skips full" id="dc-m-skips"></ul>
       <div class="full"><button class="dc-btn" type="submit" data-interact="manual_input">スケジュールを計算</button></div>
     </form>
   </details>
+  <div class="dc-row" id="dc-pick-row">
+    <label for="dc-pick">例を見る</label>
+    <select id="dc-pick" data-interact="select_drama"><option value="">配信終了ドラマを選ぶ</option></select>
+  </div>
   <p class="dc-msg" id="dc-msg" role="status" hidden></p>
 
   <div class="dc-result" id="dc-result" hidden>
@@ -110,6 +116,7 @@
     <div class="dc-plat" id="dc-plat" aria-label="配信先を切り替え"></div>
     <div id="dc-cal"></div>
     <p class="dc-legend">左上の小さい数字＝日付、EP＝その日に配信される話（EP5-6＝第5〜6話）、グレー＝公式未発表のため当サイトが現在のペースで推定、赤＝最終回、黒枠＝今日、「先行」＝有料で一気に解禁される日。</p>
+    <p class="dc-copy-row"><button class="dc-btn" type="button" id="dc-copy" data-interact="example_copy" hidden>この配信パターンで計算する</button></p>
     <details class="dc-adj" id="dc-adj" hidden>
       <summary data-interact="adjust_open">新しい情報があれば、推定を調整</summary>
       <p class="dc-adj-note">公式未発表の日だけ変わります。公式スケジュールは <span id="dc-a-end"></span> までです。調整はこの端末に保存され、共有リンクにも含まれます。</p>
@@ -147,23 +154,24 @@
 </section>
 
 <section data-sec="list">
-<h2>掲載中のドラマ</h2>
+<h2>例：配信終了したドラマ</h2>
 <!--dc-list:start-->
 <ul class="dc-list">
-<li><a href="https://story.knittinghiyori.com/drama/calendar/ja/?d=where-the-mask-ends" data-cta="dc_list_where-the-mask-ends">嫁金釵</a>（配信中）・<a href="https://knittinghiyori.com/where-the-mask-ends-ja/" data-cta="dc_article_where-the-mask-ends">記事</a></li>
-<li><a href="https://story.knittinghiyori.com/drama/calendar/ja/?d=when-i-meet-the-moon" data-cta="dc_list_when-i-meet-the-moon">折月亮</a>（配信中）・<a href="https://knittinghiyori.com/when-i-meet-the-moon-drama-calendar-ja/" data-cta="dc_article_when-i-meet-the-moon">記事</a></li>
-<li><a href="https://story.knittinghiyori.com/drama/calendar/ja/?d=welcome-back-first-love" data-cta="dc_list_welcome-back-first-love">おかえり、初恋。</a>（配信終了）・<a href="https://knittinghiyori.com/welcome-back-first-love-ja/" data-cta="dc_article_welcome-back-first-love">記事</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/ja/?d=where-the-mask-ends" data-cta="dc_list_where-the-mask-ends">嫁金釵</a>（中国ドラマ・全30話・最終回 11/9（月））・<a href="https://knittinghiyori.com/where-the-mask-ends-ja/" data-cta="dc_article_where-the-mask-ends">記事</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/ja/?d=welcome-back-first-love" data-cta="dc_list_welcome-back-first-love">おかえり、初恋。</a>（日本ドラマ・全8話・最終回 11/26（木））・<a href="https://knittinghiyori.com/welcome-back-first-love-ja/" data-cta="dc_article_welcome-back-first-love">記事</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/ja/?d=when-i-meet-the-moon" data-cta="dc_list_when-i-meet-the-moon">折月亮</a>（中国ドラマ・全27話・最終回 11/20（金））・<a href="https://knittinghiyori.com/when-i-meet-the-moon-drama-calendar-ja/" data-cta="dc_article_when-i-meet-the-moon">記事</a></li>
 </ul>
 <!--dc-list:end-->
-<p>配信中の中国ドラマ・日本ドラマを毎週1本ずつ追加し、配信期間中は公式発表にあわせて日付を更新します。</p>
+<p>入れ方に迷ったら、配信終了したドラマの実際のスケジュールを見てください。中国ドラマは初日の複数話配信、VIP と無料会員の差、休止や有料先行、日本ドラマは週1話の深夜放送です。例を開いて「この配信パターンで計算する」を押し、日付と話数をあなたのドラマに変えるだけです。</p>
+<p class="dc-updated"><!--dc-updated:start-->ページ更新：2026-12-02<!--dc-updated:end--></p>
 </section>
 
 <section data-sec="howto">
 <h2>使い方</h2>
 <ol class="dc-steps">
-  <li>リストからドラマを選びます。リストにないドラマは「自分で入力」から配信開始日と話数を入れてください。</li>
-  <li>上の欄で、配信先ごとに今日何話まで見られるか、次の配信日、最終回まであと何日かを確認できます。</li>
-  <li>忘れたくない人は、最終回を Google カレンダーに追加するか、全話分のカレンダーファイルをダウンロードしてください。</li>
+  <li>「見ているドラマを入力」で配信開始日と全話数を入れ、よくある配信パターン（中国ドラマ配信 VIP、中国ドラマ 衛星テレビ、韓国ドラマ、日本ドラマ・アニメ）を選ぶか、1回の配信話数と曜日を自分で入れます。</li>
+  <li>休止日や無料会員の遅れがわかっていれば一緒に入れて「スケジュールを計算」を押すと、毎日の配信話数と最終回がわかります。</li>
+  <li>最終回を Google カレンダーに追加するか、全話分をダウンロードします。「このスケジュールを共有」のリンクには入力内容が入っているので、あとで開いて直せます。</li>
 </ol>
 </section>
 
@@ -175,10 +183,13 @@
 
 <section data-sec="faq" class="dc-faq">
 <h2>よくある質問</h2>
-<details><summary>日本ではいつ見られますか？</summary><p>中国の配信日と日本の配信日は違うことが多いです。日本の配信先は公式発表を確認できたものだけ掲載しています。載っていない場合は、中国の配信日を目安にしてください。</p></details>
-<details><summary>グレーの日付は何ですか？</summary><p>公式スケジュールがまだ出ていない日です。直近の配信ペースから当サイトが推定しています。休止や追加配信があれば、公式発表にあわせて更新します。先に情報を知った場合は「推定を調整」で、配信話数・休止日・有料先行を自分で変えられます。</p></details>
-<details><summary>VIP と一般会員で進み方が違うのはなぜ？</summary><p>中国の配信サービスでは、上位会員ほど先に見られる仕組みがあります。配信先のボタンを切り替えると、それぞれ何話まで見られるかがわかります。</p></details>
-<details><summary>カレンダーに追加したあと、日程が変わったら？</summary><p>自動では更新されません。このページでもう一度ダウンロードしてください。登録は不要です。</p></details>
+<details><summary>初めてで、何を入れればいいかわかりません</summary><p>よくある配信パターン（例：「中国ドラマ配信 VIP」）をタップして、配信開始日と全話数を入れれば計算できます。くわしい例を見たいときは「例を見る」で配信終了ドラマを選び、「この配信パターンで計算する」を押して日付と話数を直してください。</p></details>
+<details><summary>日本ではいつ見られますか？</summary><p>中国の配信日と日本の配信日は違うことが多いです。日本の配信サービスで見ている場合は、その配信開始日と曜日を入れて計算してください。</p></details>
+<details><summary>計算した日付は正確ですか？</summary><p>入力した配信開始日・話数・配信パターンどおりに計算するので、予定どおり配信されれば正確です。急な休止や追加配信があったら、休止日を足すか配信話数を変えて計算し直してください。例のドラマは公式スケジュールどおり最終回まで載せています。</p></details>
+<details><summary>VIP と一般会員で進み方が違うのはなぜ？</summary><p>中国の配信サービスでは、上位会員ほど先に見られる仕組みがあります。「無料会員は何話遅れ」に差を入れると、会員と無料会員の2本に分かれて切り替えられます。例の『嫁金釵』では Youku SVIP・VIP・Netflix の違いが見られます。</p></details>
+<details><summary>中国・韓国・日本のドラマはふつうどう配信されますか？</summary><p>中国の配信サービスは初回に3〜4話、その後は毎日1〜2話が多く、SVIP や VIP は無料会員より数話先に見られます。衛星テレビは毎晩2話で、金・土は休む局もあります。韓国ドラマは週2日・各1話、日本のドラマとアニメは週1話が一般的です。「見ているドラマを入力」にこのパターンがあるので、タップして実際の数字に直すだけで使えます。</p></details>
+<details><summary>超点（有料先行）とは？</summary><p>中国の配信サービスの追加購入です。VIP 会員がもう一度料金を払うと、まだ配信日が来ていない話を先に見られます。放送の後半に最終回まで一気に解放されることが多いです。例の『折月亮』のカレンダーに解放日が出ています。</p></details>
+<details><summary>カレンダーに追加したあと、日程が変わったら？</summary><p>自動では更新されません。.ics は配信日ごとに1件で、登録は不要です。Google カレンダーのボタンは最終回の日だけを追加します。日程が変わったら共有リンクからこのページを開き、直してもう一度ダウンロードしてください。</p></details>
 </section>
 
 <section data-sec="more">
@@ -193,6 +204,6 @@
 </main>
 </div>
 <footer>編織日和 · <a href="https://knittinghiyori.com/">knittinghiyori.com</a> · <a href="https://story.knittinghiyori.com/">Story.</a></footer>
-<script src="/drama/calendar/calendar.js?v=2" defer></script>
+<script src="/drama/calendar/calendar.js?v=3" defer></script>
 </body>
 </html>

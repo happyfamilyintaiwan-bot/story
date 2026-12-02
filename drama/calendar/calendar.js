@@ -121,16 +121,8 @@
     return { seen: seen, todayRow: todayRow, next: next };
   }
 
-  var API = { schedule: schedule, progress: progress, addDays: addDays, applyAdjust: applyAdjust, diffDays: diffDays, today: localToday };
-  if (typeof module !== 'undefined') module.exports = API;
-  if (typeof document === 'undefined') return;
-  window.HyDramaCalendar = API;  // story 首頁的「今天第幾集」也用同一套算法
-  if (!document.getElementById('dc-app')) return;
-
-  // ---------- 介面文字 ----------
-  var LANG = (document.documentElement.lang || 'zh').slice(0, 2);
-  if (LANG !== 'en' && LANG !== 'ja') LANG = 'zh';
-  var T = {
+  // ---------- 介面文字（瀏覽器用頁面語言；node 產生訂閱檔時逐一切換） ----------
+  var TT = {
     zh: {
       paren: function (x) { return '（' + x + '）'; },
       wk: ['日', '一', '二', '三', '四', '五', '六'],
@@ -148,7 +140,7 @@
       checked: function (s) { return '本站最後核對：' + s; },
       notFound: '找不到這部劇，請從清單選一部，或自己輸入。',
       noList: '劇清單暫時讀不到，可以先自己輸入。',
-      pick: '選一部劇',
+      pick: '選一部完結劇範例',
       bad: '請填開播日，集數與每次更新集數要大於 0。',
       evt: function (t, a, b) { return t + ' ' + T.ep(a, b) + '更新'; },
       evtFinale: function (t) { return t + ' 大結局'; },
@@ -158,7 +150,15 @@
       unlockSoon: function (d, n) { return '超點：' + T.date(d) + '開放，可看到' + T.ep(n, n); },
       skipOfficial: function (e) { return T.date(e) + '以前是官方已公布的日子，不能改；請選之後的日期。'; },
       unlock: '超點', adjusted: '已套用你的調整（只改官方還沒公布的日子）', skipped: '停更',
-      shareText: function (t) { return '《' + t + '》追劇日曆：每天更新第幾集、哪天大結局'; }
+      shareText: function (t) { return '《' + t + '》追劇日曆：每天更新第幾集、哪天大結局'; },
+      ended: '已完結', member: '會員', free: '非會員', kind: { cn: '陸劇', jp: '日劇' }, example: '範例',
+      copied2: function (t) { return '已帶入《' + t + '》的播法，換成你的劇的開播日和總集數，再按「算出追劇日曆」。'; },
+      preset: {
+        cn_vip: '已套用：首播 4 集、之後每天 2 集。實際集數以平台公告為準，可以再改。',
+        cn_tv: '已套用：每晚 2 集、週日到週四播（週五、週六停）。',
+        kr: '已套用：每週兩天各 1 集，先排週六、週日，請改成實際播出的星期。',
+        jp: '已套用：每週 1 集，星期跟著開播日（沒填開播日就先用今天）。'
+      }
     },
     en: {
       paren: function (x) { return ' (' + x + ')'; },
@@ -177,7 +177,7 @@
       checked: function (s) { return 'Last checked: ' + s; },
       notFound: 'We could not find that drama. Pick one from the list or enter your own.',
       noList: 'The drama list could not load. You can still enter your own.',
-      pick: 'Choose a drama',
+      pick: 'Choose a finished drama',
       bad: 'Add a premiere date. Episodes and episodes per update must be more than 0.',
       evt: function (t, a, b) { return t + ' ' + T.ep(a, b); },
       evtFinale: function (t) { return t + ' finale'; },
@@ -188,7 +188,15 @@
       unlockSoon: function (d, n) { return 'Paid early access from ' + T.date(d) + ': up to ' + T.ep(n, n); },
       skipOfficial: function (e) { return 'Dates up to ' + T.date(e) + ' are official and cannot be changed. Pick a later date.'; },
       unlock: 'Early access', adjusted: 'Your changes are applied (only to dates not announced yet)', skipped: 'Break',
-      shareText: function (t) { return t + ' episode schedule: what airs each day and when it ends'; }
+      shareText: function (t) { return t + ' episode schedule: what airs each day and when it ends'; },
+      ended: 'finished', member: 'Members', free: 'Free viewers', kind: { cn: 'C-drama', jp: 'J-drama' }, example: 'example',
+      copied2: function (t) { return 'The release pattern of ' + t + ' is filled in. Change the premiere date and episode count to your drama, then tap Calculate.'; },
+      preset: {
+        cn_vip: 'Applied: 4 episodes on day one, then 2 a day. Check the platform for the real numbers and edit if needed.',
+        cn_tv: 'Applied: 2 episodes a night, Sunday to Thursday (no Friday or Saturday).',
+        kr: 'Applied: 1 episode on two days a week. Saturday and Sunday are set for now; change them to the real days.',
+        jp: 'Applied: 1 episode a week on the premiere weekday (today if no date yet).'
+      }
     },
     ja: {
       paren: function (x) { return '（' + x + '）'; },
@@ -207,7 +215,7 @@
       checked: function (s) { return '最終確認日：' + s; },
       notFound: 'このドラマが見つかりません。リストから選ぶか、自分で入力してください。',
       noList: 'ドラマリストを読み込めませんでした。自分で入力することはできます。',
-      pick: 'ドラマを選ぶ',
+      pick: '配信終了ドラマを選ぶ',
       bad: '配信開始日を入力してください。話数と1回の配信話数は1以上にしてください。',
       evt: function (t, a, b) { return t + ' ' + T.ep(a, b) + '配信'; },
       evtFinale: function (t) { return t + ' 最終回'; },
@@ -217,21 +225,83 @@
       unlockSoon: function (d, n) { return '有料先行（超点）：' + T.date(d) + 'から' + T.ep(n, n) + 'まで'; },
       skipOfficial: function (e) { return T.date(e) + 'までは公式発表済みのため変更できません。それ以降の日付を選んでください。'; },
       unlock: '先行', adjusted: '調整を反映しています（公式未発表の日だけ）', skipped: '休止',
-      shareText: function (t) { return '『' + t + '』配信スケジュール：毎日何話まで、最終回はいつ'; }
+      shareText: function (t) { return '『' + t + '』配信スケジュール：毎日何話まで、最終回はいつ'; },
+      ended: '配信終了', member: '会員', free: '無料会員', kind: { cn: '中国ドラマ', jp: '日本ドラマ' }, example: 'の例',
+      copied2: function (t) { return '『' + t + '』の配信パターンを入れました。配信開始日と全話数をあなたのドラマに変えて「スケジュールを計算」を押してください。'; },
+      preset: {
+        cn_vip: '反映しました：初回4話、その後は毎日2話。実際の話数は配信サービスの告知を確認して、必要なら直してください。',
+        cn_tv: '反映しました：毎晩2話、日曜〜木曜（金・土は休み）。',
+        kr: '反映しました：週2日・各1話。いったん土日にしてあるので、実際の曜日に変えてください。',
+        jp: '反映しました：週1話、曜日は配信開始日に合わせます（日付が未入力なら今日）。'
+      }
     }
-  }[LANG];
+  };
+  var T = TT.zh;
+  function useLang(l) { T = TT[l] || TT.zh; return T; }
+  function titleOf(d, l) { return (d.title && (d.title[l] || d.title.zh)) || TT[l].manualTitle; }
+  function pnameOf(p, l) { return (p.name && (p.name[l] || p.name.zh)) || ''; }
+
+  // ---------- 行事曆 .ics（頁面下載與 sync.py 產生的訂閱檔共用） ----------
+  // o：{ lang, page（事件裡附的網址）, now（DTSTAMP 毫秒）, refresh（訂閱檔建議更新間隔，例 PT12H） }
+  function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  // RFC 5545：一行最多 75 bytes，超過就換行並在下一行開頭加一個空白（不拆開中文字）
+  function fold(line) {
+    var out = '', n = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i], c = ch.charCodeAt(0);
+      if (c >= 0xD800 && c <= 0xDBFF) { ch += line[++i]; }
+      var b = c < 0x80 ? 1 : c < 0x800 ? 2 : ch.length > 1 ? 4 : 3;
+      if (n + b > 75) { out += '\r\n '; n = 1; }
+      out += ch; n += b;
+    }
+    return out;
+  }
+  function stamp(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; }
+  function buildIcs(drama, pid, o) {
+    var l = o.lang || 'zh'; useLang(l);
+    var sch = schedule(drama, pid), t = titleOf(drama, l), p = findPlatform(drama, pid), time = p.time || drama.time, page = o.page;
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Knitting Hiyori//Drama Calendar//' + l.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(t + ' ' + pnameOf(p, l))];
+    if (o.refresh) L.push('REFRESH-INTERVAL;VALUE=DURATION:' + o.refresh, 'X-PUBLISHED-TTL:' + o.refresh);
+    var now = stamp(o.now != null ? o.now : Date.now());
+    sch.days.forEach(function (d) {
+      var sum = (d.date === sch.finale ? T.evtFinale(t) + ' ' + T.ep(d.from, d.to) : T.evt(t, d.from, d.to)) + (d.est ? T.paren(T.est) : '');
+      L.push('BEGIN:VEVENT', 'UID:' + drama.id + '-' + p.id + '-' + d.date + '@story.knittinghiyori.com', 'DTSTAMP:' + now);
+      if (time) {
+        var a = time.split(':'), start = toMs(d.date) + (a[0] * 60 + +a[1] - offMin(drama.tz)) * 60000;
+        L.push('DTSTART:' + stamp(start), 'DTEND:' + stamp(start + 3600000));
+      } else {
+        L.push('DTSTART;VALUE=DATE:' + d.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + addDays(d.date, 1).replace(/-/g, ''));
+      }
+      L.push('SUMMARY:' + icsEsc(sum), 'DESCRIPTION:' + icsEsc(pnameOf(p, l) + '\n' + page), 'URL:' + page, 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n') + '\r\n';
+  }
+  function offMin(o) { var m = /([+-])(\d\d):(\d\d)/.exec(o || '+08:00'); return (m[1] === '-' ? -1 : 1) * (m[2] * 60 + +m[3]); }
+  function fmtDate(s, l) { useLang(l); return T.date(s); }
+
+  var API = { schedule: schedule, progress: progress, addDays: addDays, applyAdjust: applyAdjust, diffDays: diffDays, today: localToday,
+    buildIcs: buildIcs, fmtDate: fmtDate, rootPlatform: rootPlatform };
+  if (typeof module !== 'undefined') module.exports = API;
+  if (typeof document === 'undefined') return;
+  window.HyDramaCalendar = API;  // story 首頁的「今天第幾集」也用同一套算法
+  if (!document.getElementById('dc-app')) return;
+
+  var LANG = (document.documentElement.lang || 'zh').slice(0, 2);
+  if (LANG !== 'en' && LANG !== 'ja') LANG = 'zh';
+  useLang(LANG);
 
   // ---------- 狀態 ----------
   var $ = function (id) { return document.getElementById(id); };
   var list = [], drama = null, pid = null, sch = null, isManual = false;
   var base = null, adj = null;  // base＝原始資料，drama＝套用調整後
 
-  function title(d) { return (d.title && (d.title[LANG] || d.title.zh)) || T.manualTitle; }
-  function pname(p) { return (p.name && (p.name[LANG] || p.name.zh)) || ''; }
+  function title(d) { return titleOf(d, LANG); }
+  function exampleLabel(d) { var k = T.kind[d.kind] || ''; return LANG === 'en' ? (k ? k + ' ' : '') + T.example : (LANG === 'ja' ? k + T.example : k + T.example); }
+  function pname(p) { return pnameOf(p, LANG); }
   function esc(s) { return String(s).replace(/[<>"']/g, function (c) { return { '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   // 時間換算：來源時區 → 頁面時區（英文版顯示來源時間）
-  function offMin(o) { var m = /([+-])(\d\d):(\d\d)/.exec(o || '+08:00'); return (m[1] === '-' ? -1 : 1) * (m[2] * 60 + +m[3]); }
   function showTime(t, tz) {
     if (!t) return '';
     var a = t.split(':'), min = a[0] * 60 + +a[1];
@@ -250,7 +320,7 @@
     var order = { airing: 0, upcoming: 1, ended: 2 };
     var sorted = list.slice().sort(function (a, b) { return (order[a.status] || 0) - (order[b.status] || 0); });
     sel.innerHTML = '<option value="">' + esc(T.pick) + '</option>' + sorted.map(function (d) {
-      return '<option value="' + esc(d.id) + '">' + esc(title(d)) + '</option>';
+      return '<option value="' + esc(d.id) + '">' + esc(title(d)) + (d.status === 'ended' ? T.paren(exampleLabel(d)) : '') + '</option>';
     }).join('');
   }
 
@@ -357,6 +427,7 @@
       g.href = 'https://calendar.google.com/calendar/render?' + q.toString();
       g.hidden = false;
     } else g.hidden = true;
+    $('dc-copy').hidden = isManual;
   }
 
   // ---------- 調整推算 ----------
@@ -375,7 +446,7 @@
   }
   function renderAdjust() {
     var box = $('dc-adj');
-    var root = isManual ? null : rootPlatform(base, pid);
+    var root = isManual || base.status === 'ended' ? null : rootPlatform(base, pid);
     box.hidden = !root || !root.after;
     if (box.hidden) return;
     var a = adj || {}, after = root.after;
@@ -405,28 +476,8 @@
   function syncUrl() { if (!isManual) history.replaceState(null, '', shareUrl().replace(location.origin, '')); }
 
   // ---------- 行事曆 .ics ----------
-  function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
-  function stamp(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; }
-  function buildIcs() {
-    var t = title(drama), p = findPlatform(drama, pid), time = p.time || drama.time, page = shareUrl();
-    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Knitting Hiyori//Drama Calendar//' + LANG.toUpperCase(), 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc(t + ' ' + pname(p))];
-    var now = stamp(Date.now());
-    sch.days.forEach(function (d) {
-      var sum = (d.date === sch.finale ? T.evtFinale(t) + ' ' + T.ep(d.from, d.to) : T.evt(t, d.from, d.to)) + (d.est ? T.paren(T.est) : '');
-      L.push('BEGIN:VEVENT', 'UID:' + drama.id + '-' + p.id + '-' + d.date + '@story.knittinghiyori.com', 'DTSTAMP:' + now);
-      if (time) {
-        var a = time.split(':'), start = toMs(d.date) + (a[0] * 60 + +a[1] - offMin(drama.tz)) * 60000;
-        L.push('DTSTART:' + stamp(start), 'DTEND:' + stamp(start + 3600000));
-      } else {
-        L.push('DTSTART;VALUE=DATE:' + d.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + addDays(d.date, 1).replace(/-/g, ''));
-      }
-      L.push('SUMMARY:' + icsEsc(sum), 'DESCRIPTION:' + icsEsc(pname(p) + '\n' + page), 'URL:' + page, 'END:VEVENT');
-    });
-    L.push('END:VCALENDAR');
-    return L.join('\r\n') + '\r\n';
-  }
   function downloadIcs() {
-    var blob = new Blob([buildIcs()], { type: 'text/calendar;charset=utf-8' });
+    var blob = new Blob([buildIcs(drama, pid, { lang: LANG, page: shareUrl() })], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = (drama.id || 'drama') + '-calendar.ics';
@@ -448,22 +499,61 @@
     document.querySelectorAll('#dc-manual input[name="wd"]').forEach(function (c) { if (c.checked) days.push(+c.value); });
     return {
       t: $('dc-m-title').value.trim(), s: $('dc-m-start').value, e: +$('dc-m-eps').value,
-      f: +$('dc-m-first').value, p: +$('dc-m-per').value, w: days, h: $('dc-m-time').value
+      f: +$('dc-m-first').value, p: +$('dc-m-per').value, w: days, h: $('dc-m-time').value,
+      k: manualSkip.slice(), b: +$('dc-m-behind').value || 0
     };
   }
   function setManual(st) {
     $('dc-m-title').value = st.t || ''; $('dc-m-start').value = st.s || ''; $('dc-m-eps').value = st.e || '';
     $('dc-m-first').value = st.f || ''; $('dc-m-per').value = st.p || ''; $('dc-m-time').value = st.h || '';
     document.querySelectorAll('#dc-manual input[name="wd"]').forEach(function (c) { c.checked = !st.w || !st.w.length || st.w.indexOf(+c.value) >= 0; });
+    $('dc-m-behind').value = st.b > 0 ? st.b : '';
+    manualSkip = (st.k || []).filter(isDate).slice(0, 60); renderManualSkips();
+  }
+  var manualSkip = [];
+  function isDate(s) { return /^\d{4}-\d\d-\d\d$/.test(s || ''); }
+  function renderManualSkips() {
+    $('dc-m-skips').innerHTML = manualSkip.map(function (d, i) {
+      return '<li>' + esc(T.date(d)) + ' <button type="button" class="dc-x" data-i="' + i + '" data-interact="manual_skip_remove" aria-label="×">×</button></li>';
+    }).join('');
+  }
+  var PRESETS = {
+    cn_vip: { f: 4, p: 2, w: [] },
+    cn_tv: { f: 2, p: 2, w: [0, 1, 2, 3, 4] },
+    kr: { f: 1, p: 1, w: [6, 0] },
+    jp: { f: 1, p: 1, w: 'start' }
+  };
+  // 範例劇 → 自己輸入：首播集數、最常見的每次集數與星期、非會員差幾集
+  function copyPattern() {
+    var p = findPlatform(base, pid), root = rootPlatform(base, pid), ph = root.phases || [];
+    var main = root.after || ph.reduce(function (m, x) { return !m || diffDays(x.from, x.to) > diffDays(m.from, m.to) ? x : m; }, null) || ph[0];
+    var time = p.time || base.time || '';
+    setManual({ t: '', s: '', e: '', f: ph.length ? ph[0].perDay : main.perDay, p: main.perDay, w: main.days || [],
+      h: /^([01]\d|2[0-3]):\d\d$/.test(time) ? time : '', b: p.sameAs && p.behindEps > 0 ? p.behindEps : 0, k: [] });
+    document.querySelectorAll('#dc-manual [data-preset]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    var n = $('dc-preset-note'); n.textContent = T.copied2(title(base)); n.hidden = false;
+    var box = $('dc-manual-box'); box.open = true;
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('dc-m-start').focus({ preventScroll: true });
+  }
+  function applyPreset(key) {
+    var pr = PRESETS[key]; if (!pr) return;
+    var w = pr.w === 'start' ? [weekday($('dc-m-start').value || localToday())] : pr.w;
+    $('dc-m-first').value = pr.f; $('dc-m-per').value = pr.p;
+    document.querySelectorAll('#dc-manual input[name="wd"]').forEach(function (c) { c.checked = !w.length || w.indexOf(+c.value) >= 0; });
+    document.querySelectorAll('#dc-manual [data-preset]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-preset') === key)); });
+    var n = $('dc-preset-note'); n.textContent = T.preset[key]; n.hidden = false;
   }
   function fromManual(st) {
     if (!/^\d{4}-\d\d-\d\d$/.test(st.s || '') || !(st.e > 0) || !(st.p > 0)) return null;
     var w = st.w && st.w.length && st.w.length < 7 ? st.w : null;
-    var first = st.f > 0 ? st.f : st.p;
+    var first = st.f > 0 ? st.f : st.p, behind = Math.min(Math.max(+st.b || 0, 0), 50);
+    var plats = [{ id: 'custom', name: behind ? { zh: TT.zh.member, en: TT.en.member, ja: TT.ja.member } : {}, exact: true, phases: [{ from: st.s, to: st.s, perDay: first }], after: w ? { perDay: st.p, days: w } : { perDay: st.p } }];
+    if (behind) plats.push({ id: 'custom-free', name: { zh: TT.zh.free, en: TT.en.free, ja: TT.ja.free }, sameAs: 'custom', behindEps: behind, exact: true });
     return {
       id: 'custom', title: { zh: st.t || T.manualTitle, en: st.t || T.manualTitle, ja: st.t || T.manualTitle },
       episodes: Math.min(st.e, 500), tz: T.zone || '+08:00', time: st.h || null,
-      platforms: [{ id: 'custom', name: {}, exact: true, phases: [{ from: st.s, to: st.s, perDay: first }], after: w ? { perDay: st.p, days: w } : { perDay: st.p } }]
+      skip: (st.k || []).filter(isDate), platforms: plats
     };
   }
   function runManual() {
@@ -498,6 +588,7 @@
       if (!this.value) return;
       history.replaceState(null, '', location.pathname + '?d=' + encodeURIComponent(this.value));
       choose(this.value); msg('');
+      $('dc-manual-box').open = false;
       render(); syncUrl();
     });
     $('dc-plat').addEventListener('click', function (e) {
@@ -521,6 +612,19 @@
     $('dc-a-apply').addEventListener('click', function () { adj = readAdjust(); saveAdj(); render(); syncUrl(); });
     $('dc-a-reset').addEventListener('click', function () { adj = null; saveAdj(); render(); syncUrl(); });
     $('dc-share').addEventListener('click', share);
+    $('dc-copy').addEventListener('click', copyPattern);
+    $('dc-presets').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-preset]'); if (b) applyPreset(b.getAttribute('data-preset'));
+    });
+    $('dc-m-skip-add').addEventListener('click', function () {
+      var v = $('dc-m-skip').value;
+      if (isDate(v) && manualSkip.indexOf(v) < 0) { manualSkip.push(v); manualSkip.sort(); renderManualSkips(); }
+      $('dc-m-skip').value = '';
+    });
+    $('dc-m-skips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]'); if (!b) return;
+      manualSkip.splice(+b.getAttribute('data-i'), 1); renderManualSkips();
+    });
   }
 
   function start() {
@@ -534,10 +638,12 @@
       if (!list.length) return;
       var id = q.get('d');
       if (id && !choose(id, q.get('p'))) { msg(T.notFound); return; }
-      if (!id && list.length) {
+      if (!id) {  // 沒帶劇：只有播出中的劇才自動打開，否則留在「自己輸入」
         var airing = list.filter(function (d) { return d.status === 'airing'; });
-        choose((airing[0] || list[0]).id);
+        if (!airing.length) return;
+        choose(airing[0].id);
       }
+      $('dc-manual-box').open = false;
       render();
     };
     fetch('/drama/calendar/dramas.json', { cache: 'no-cache' })
