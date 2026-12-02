@@ -1,0 +1,209 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Knitting Hiyori//Drama Calendar//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:古樂風華錄 騰訊、芒果 VIP
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-11-29@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T100000Z
+DTEND:20261129T110000Z
+SUMMARY:古樂風華錄 第 1～3 集更新
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-11-30@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T100000Z
+DTEND:20261130T110000Z
+SUMMARY:古樂風華錄 第 4～5 集更新
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-01@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T100000Z
+DTEND:20261201T110000Z
+SUMMARY:古樂風華錄 第 6～7 集更新
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-02@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T100000Z
+DTEND:20261202T110000Z
+SUMMARY:古樂風華錄 第 8～9 集更新
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-03@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T100000Z
+DTEND:20261203T110000Z
+SUMMARY:古樂風華錄 第 10～11 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-04@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T100000Z
+DTEND:20261204T110000Z
+SUMMARY:古樂風華錄 第 12～13 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-05@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T100000Z
+DTEND:20261205T110000Z
+SUMMARY:古樂風華錄 第 14～15 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-06@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261206T100000Z
+DTEND:20261206T110000Z
+SUMMARY:古樂風華錄 第 16～17 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-07@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261207T100000Z
+DTEND:20261207T110000Z
+SUMMARY:古樂風華錄 第 18～19 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-08@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261208T100000Z
+DTEND:20261208T110000Z
+SUMMARY:古樂風華錄 第 20～21 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-09@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261209T100000Z
+DTEND:20261209T110000Z
+SUMMARY:古樂風華錄 第 22～23 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-10@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261210T100000Z
+DTEND:20261210T110000Z
+SUMMARY:古樂風華錄 第 24～25 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-11@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261211T100000Z
+DTEND:20261211T110000Z
+SUMMARY:古樂風華錄 第 26～27 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-12@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261212T100000Z
+DTEND:20261212T110000Z
+SUMMARY:古樂風華錄 第 28～29 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-13@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261213T100000Z
+DTEND:20261213T110000Z
+SUMMARY:古樂風華錄 第 30～31 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-14@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261214T100000Z
+DTEND:20261214T110000Z
+SUMMARY:古樂風華錄 第 32～33 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-15@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261215T100000Z
+DTEND:20261215T110000Z
+SUMMARY:古樂風華錄 第 34～35 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-16@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261216T100000Z
+DTEND:20261216T110000Z
+SUMMARY:古樂風華錄 第 36～37 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-17@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261217T100000Z
+DTEND:20261217T110000Z
+SUMMARY:古樂風華錄 第 38～39 集更新（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+BEGIN:VEVENT
+UID:the-melody-of-love-tencent-vip-2026-12-18@story.knittinghiyori.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261218T100000Z
+DTEND:20261218T110000Z
+SUMMARY:古樂風華錄 大結局 第 40 集（推算）
+DESCRIPTION:騰訊、芒果 VIP\nhttps://story.knittinghiyori.com/drama/cal
+ endar/?d=the-melody-of-love
+URL:https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love
+END:VEVENT
+END:VCALENDAR

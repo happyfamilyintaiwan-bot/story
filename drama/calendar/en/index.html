@@ -16,7 +16,7 @@
 <!-- Google AdSense（只有手動廣告：不帶 ?client=） -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})});</script>
-<meta name="spec-version" content="core-v1.7/story-v1.3.1">
+<meta name="spec-version" content="core-v1.11.1/story-v1.3.1">
 <!-- GA4（故事站標準追蹤） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
@@ -29,8 +29,8 @@
 <script src="/hy-story.js"></script>
 <script>gtag("set",{content_group:"story",work:"drama-calendar",page_lang:"en",page_title:"追劇|追劇日曆計算機|schedule calculator"});</script>
 
-<title>C-Drama &amp; J-Drama Episode Schedule Calculator: What Airs Today and When It Ends</title>
-<meta name="description" content="Works for Chinese and Japanese dramas. Pick a drama or enter the premiere date and episode count. See which episode is out each day, how VIP and Netflix differ, and the finale date. Add it to Google Calendar in one tap.">
+<title>Drama Episode Calendar: C-Drama, K-Drama &amp; J-Drama Release Schedule and Finale Date</title>
+<meta name="description" content="Free drama episode calendar for Chinese, Korean and Japanese dramas. Pick an airing drama or enter the premiere date, episode count and release days to see which episode is out each day, how far VIP members are ahead, and the finale date. Download or subscribe to an .ics calendar that updates itself.">
 <link rel="canonical" href="https://story.knittinghiyori.com/drama/calendar/en/">
 <link rel="alternate" hreflang="zh-Hant" href="https://story.knittinghiyori.com/drama/calendar/">
 <link rel="alternate" hreflang="ja" href="https://story.knittinghiyori.com/drama/calendar/ja/">
@@ -38,7 +38,7 @@
 <link rel="alternate" hreflang="x-default" href="https://story.knittinghiyori.com/drama/calendar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Drama Episode Schedule Calculator: C-dramas and J-dramas">
-<meta property="og:description" content="Pick a drama or enter your own and see every release day and the finale.">
+<meta property="og:description" content="Pick a drama or enter your own. See every release day and the finale, and subscribe to a calendar that updates itself.">
 <meta property="og:url" content="https://story.knittinghiyori.com/drama/calendar/en/">
 <meta property="og:image" content="https://story.knittinghiyori.com/drama/calendar/og.jpg">
 <meta property="og:locale" content="en_US">
@@ -49,17 +49,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!--dc-font:start--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&amp;display=swap&amp;text=%2CABCDEFHILMQSWacdehiklmnoprstuvw"><!--dc-font:end-->
-<link rel="stylesheet" href="/drama/calendar/calendar.css?v=2">
+<!--dc-font:start--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&amp;display=swap&amp;text=%2CABCDEFHILMQSTWacdefhiklmnoprstuvwy"><!--dc-font:end-->
+<link rel="stylesheet" href="/drama/calendar/calendar.css?v=3">
+<!--dc-app-ld:start-->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Drama Episode Schedule Calculator","url":"https://story.knittinghiyori.com/drama/calendar/en/","applicationCategory":"EntertainmentApplication","operatingSystem":"All","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Drama Episode Schedule Calculator", "url": "https://story.knittinghiyori.com/drama/calendar/en/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "All", "inLanguage": "en", "dateModified": "2026-12-02", "featureList": ["Daily episode schedule and finale date for airing Chinese dramas", "Enter any show: premiere date, episode count, episodes per release and release days", "One-tap presets for C-drama VIP, C-drama TV, K-drama and J-drama release patterns", "Separate progress for each platform and membership tier", "Add breaks and paid early access yourself", "Download an .ics calendar or subscribe to one that updates itself", "Add the finale to Google Calendar in one tap"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "編織日和 Knitting Hiyori", "url": "https://knittinghiyori.com/"}}
 </script>
+<!--dc-app-ld:end-->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Story.","item":"https://story.knittinghiyori.com/"},{"@type":"ListItem","position":2,"name":"Drama Episode Schedule Calculator","item":"https://story.knittinghiyori.com/drama/calendar/en/"}]}
 </script>
 <!--dc-faq-ld:start-->
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What time zone are the release times in?", "acceptedAnswer": {"@type": "Answer", "text": "Times follow the broadcaster: China time (UTC+8) for Chinese dramas and Japan time (UTC+9) for Japanese dramas. Netflix in your country may release on a different day."}}, {"@type": "Question", "name": "What do the gray dates mean?", "acceptedAnswer": {"@type": "Answer", "text": "The official schedule has not reached those days yet, so we estimate them from the current pace. We update the dates when the platform announces breaks or extra episodes. If you hear first, use \"Adjust the estimate\" to change episodes per update, break days and paid early access."}}, {"@type": "Question", "name": "Why are VIP members ahead?", "acceptedAnswer": {"@type": "Answer", "text": "Chinese streaming platforms let higher membership tiers watch a few episodes early. Switch the platform buttons to see where each one is."}}, {"@type": "Question", "name": "Will my calendar update if the schedule changes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Come back to this page and download it again. No sign-up needed."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What time zone are the release times in?", "acceptedAnswer": {"@type": "Answer", "text": "Times follow the broadcaster: China time (UTC+8) for Chinese dramas and Japan time (UTC+9) for Japanese dramas. Netflix in your country may release on a different day."}}, {"@type": "Question", "name": "What do the gray dates mean?", "acceptedAnswer": {"@type": "Answer", "text": "The official schedule has not reached those days yet, so we estimate them from the current pace. We update the dates when the platform announces breaks or extra episodes. If you hear first, use \"Adjust the estimate\" to change episodes per update, break days and paid early access."}}, {"@type": "Question", "name": "Why are VIP members ahead?", "acceptedAnswer": {"@type": "Answer", "text": "Chinese streaming platforms let higher membership tiers watch a few episodes early. Switch the platform buttons to see where each one is."}}, {"@type": "Question", "name": "How do Chinese, Korean and Japanese dramas usually release?", "acceptedAnswer": {"@type": "Answer", "text": "Chinese streaming platforms often release 3 or 4 episodes on day one and then 1 or 2 a day, with SVIP or VIP members a few episodes ahead. TV channels often air 2 episodes a night, and some skip Friday and Saturday. Korean dramas usually air 1 episode on two fixed days a week. Japanese dramas and anime air 1 episode a week. \"Enter your own\" has these patterns as one-tap presets that you can then edit."}}, {"@type": "Question", "name": "What is paid early access?", "acceptedAnswer": {"@type": "Answer", "text": "An extra purchase on Chinese platforms. VIP members pay once more to watch episodes before their release date, often unlocking everything up to the finale in the second half of the run. The calendar marks the day it opens as Early access, and you can add it yourself under \"Adjust the estimate\"."}}, {"@type": "Question", "name": "Will my calendar update if the schedule changes?", "acceptedAnswer": {"@type": "Answer", "text": "For dramas on the list, tap Subscribe and your iPhone, Mac or Google calendar updates when we change the dates (Google Calendar syncs about every 12 to 24 hours). Downloaded .ics files and dramas you enter yourself do not update, so come back and download again. No sign-up needed."}}]}
 </script>
 <!--dc-faq-ld:end-->
 </head>
@@ -78,7 +80,7 @@
 <main>
 <section data-sec="tool">
 <h1>Drama Episode Schedule Calculator</h1>
-<p class="dc-lead">For Chinese and Japanese dramas. Which episode is out today, how far VIP members are ahead, and when the finale airs. Pick a drama and see the whole calendar.</p>
+<p class="dc-lead">For Chinese, Korean and Japanese dramas. Which episode is out today, how far VIP members are ahead, and when the finale airs. Pick a drama, or enter the premiere date and episode count for any show.</p>
 
 <div class="dc-app" id="dc-app">
   <div class="dc-row" id="dc-pick-row">
@@ -88,6 +90,7 @@
   <details class="dc-manual" id="dc-manual-box">
     <summary data-interact="manual_open">Not on the list? Enter your own</summary>
     <form class="dc-form" id="dc-manual" novalidate>
+      <div class="full dc-presets" id="dc-presets" role="group" aria-labelledby="dc-preset-h"><p class="dc-preset-h" id="dc-preset-h">Common release patterns. Tap one to fill in:</p><button type="button" class="dc-chip" data-preset="cn_vip" data-interact="preset_cn_vip" aria-pressed="false">C-drama streaming VIP</button><button type="button" class="dc-chip" data-preset="cn_tv" data-interact="preset_cn_tv" aria-pressed="false">C-drama TV channel</button><button type="button" class="dc-chip" data-preset="kr" data-interact="preset_kr" aria-pressed="false">K-drama</button><button type="button" class="dc-chip" data-preset="jp" data-interact="preset_jp" aria-pressed="false">J-drama / anime</button><p class="dc-preset-note" id="dc-preset-note" role="status" hidden></p></div>
       <label class="full">Title (optional)<input type="text" id="dc-m-title" maxlength="40" autocomplete="off"></label>
       <label>Premiere date<input type="date" id="dc-m-start" required></label>
       <label>Total episodes<input type="number" id="dc-m-eps" min="1" max="500" inputmode="numeric" required></label>
@@ -97,6 +100,9 @@
         <label><input type="checkbox" name="wd" value="1" checked>Mon</label><label><input type="checkbox" name="wd" value="2" checked>Tue</label><label><input type="checkbox" name="wd" value="3" checked>Wed</label><label><input type="checkbox" name="wd" value="4" checked>Thu</label><label><input type="checkbox" name="wd" value="5" checked>Fri</label><label><input type="checkbox" name="wd" value="6" checked>Sat</label><label><input type="checkbox" name="wd" value="0" checked>Sun</label>
       </fieldset>
       <label>Release time (optional)<input type="time" id="dc-m-time"></label>
+      <label>Free viewers are behind by (optional)<input type="number" id="dc-m-behind" min="0" max="50" inputmode="numeric" placeholder="0"></label>
+      <div class="full dc-skip-row"><label>Break date (optional)<input type="date" id="dc-m-skip"></label><button class="dc-btn ghost" type="button" id="dc-m-skip-add" data-interact="manual_skip">Add break</button></div>
+      <ul class="dc-skips full" id="dc-m-skips"></ul>
       <div class="full"><button class="dc-btn" type="submit" data-interact="manual_input">Make my calendar</button></div>
     </form>
   </details>
@@ -136,6 +142,15 @@
       <button class="dc-btn ghost" type="button" id="dc-ics" data-interact="download_ics">Download full calendar (.ics)</button>
       <button class="dc-btn ghost" type="button" id="dc-share" data-interact="copy_share">Share this schedule</button>
     </div>
+    <div class="dc-sub" id="dc-sub" hidden>
+      <p class="dc-sub-h">Subscribe to this drama's calendar. It updates when the schedule changes.</p>
+      <div class="dc-actions">
+        <a class="dc-btn" id="dc-sub-apple" href="https://story.knittinghiyori.com/drama/calendar/" data-interact="subscribe_apple">Subscribe on iPhone / Mac</a>
+        <a class="dc-btn ghost" id="dc-sub-google" href="https://calendar.google.com/" target="_blank" rel="noopener" data-interact="subscribe_google">Subscribe in Google Calendar</a>
+        <button class="dc-btn ghost" type="button" id="dc-sub-copy" data-interact="subscribe_copy">Copy subscription link</button>
+      </div>
+      <small>The subscription has the official schedule plus our estimates, not your changes on this page. When we update the dates, your calendar updates too. Google Calendar syncs about every 12 to 24 hours.</small>
+    </div>
     <a class="dc-more" id="dc-more" href="https://knittinghiyori.com/category/slow-living-learning/story/" data-cta="dc_article" hidden>Read the guide</a>
     <div class="dc-aff" id="dc-aff" hidden>
       <p>Want to visit the filming locations?</p>
@@ -150,11 +165,16 @@
 <h2>Dramas on the list</h2>
 <!--dc-list:start-->
 <ul class="dc-list">
-<li><a href="https://story.knittinghiyori.com/drama/calendar/en/?d=where-the-mask-ends" data-cta="dc_list_where-the-mask-ends">Where the Mask Ends</a>（airing）・<a href="https://knittinghiyori.com/where-the-mask-ends-en/" data-cta="dc_article_where-the-mask-ends">guide</a></li>
-<li><a href="https://story.knittinghiyori.com/drama/calendar/en/?d=welcome-back-first-love" data-cta="dc_list_welcome-back-first-love">Welcome Back, First Love</a>（airing）・<a href="https://knittinghiyori.com/welcome-back-first-love-en/" data-cta="dc_article_welcome-back-first-love">guide</a></li>
-<li><a href="https://story.knittinghiyori.com/drama/calendar/en/?d=when-i-meet-the-moon" data-cta="dc_list_when-i-meet-the-moon">When I Meet the Moon</a>（airing）</li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/en/?d=the-melody-of-love" data-cta="dc_list_the-melody-of-love">The Melody of Love</a> (airing, 40 episodes, estimated finale Fri, Dec 18)</li>
+</ul>
+<h3 class="dc-list-h">Finished</h3>
+<ul class="dc-list">
+<li><a href="https://story.knittinghiyori.com/drama/calendar/en/?d=where-the-mask-ends" data-cta="dc_list_where-the-mask-ends">Where the Mask Ends</a> (30 episodes, finale Mon, Nov 9)・<a href="https://knittinghiyori.com/where-the-mask-ends-en/" data-cta="dc_article_where-the-mask-ends">guide</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/en/?d=welcome-back-first-love" data-cta="dc_list_welcome-back-first-love">Welcome Back, First Love</a> (8 episodes, finale Thu, Nov 26)・<a href="https://knittinghiyori.com/welcome-back-first-love-en/" data-cta="dc_article_welcome-back-first-love">guide</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/en/?d=when-i-meet-the-moon" data-cta="dc_list_when-i-meet-the-moon">When I Meet the Moon</a> (27 episodes, finale Fri, Nov 20)</li>
 </ul>
 <!--dc-list:end-->
+<p class="dc-updated"><!--dc-updated:start-->Drama list updated: 2026-12-02<!--dc-updated:end--></p>
 <p>We add one airing Chinese or Japanese drama each week and update the dates when the official schedule changes.</p>
 </section>
 
@@ -163,7 +183,7 @@
 <ol class="dc-steps">
   <li>Pick a drama from the list. If it is not there, open "Enter your own" and add the premiere date and episode count.</li>
   <li>The top box shows each platform: the latest episode out, the next release day, and days left to the finale.</li>
-  <li>To get reminders, add the finale to Google Calendar or download the full calendar with one event per release day.</li>
+  <li>To get reminders, tap Subscribe and your calendar updates itself when the schedule changes. You can also add just the finale to Google Calendar or download the full calendar with one event per release day.</li>
 </ol>
 </section>
 
@@ -178,7 +198,9 @@
 <details><summary>What time zone are the release times in?</summary><p>Times follow the broadcaster: China time (UTC+8) for Chinese dramas and Japan time (UTC+9) for Japanese dramas. Netflix in your country may release on a different day.</p></details>
 <details><summary>What do the gray dates mean?</summary><p>The official schedule has not reached those days yet, so we estimate them from the current pace. We update the dates when the platform announces breaks or extra episodes. If you hear first, use "Adjust the estimate" to change episodes per update, break days and paid early access.</p></details>
 <details><summary>Why are VIP members ahead?</summary><p>Chinese streaming platforms let higher membership tiers watch a few episodes early. Switch the platform buttons to see where each one is.</p></details>
-<details><summary>Will my calendar update if the schedule changes?</summary><p>No. Come back to this page and download it again. No sign-up needed.</p></details>
+<details><summary>How do Chinese, Korean and Japanese dramas usually release?</summary><p>Chinese streaming platforms often release 3 or 4 episodes on day one and then 1 or 2 a day, with SVIP or VIP members a few episodes ahead. TV channels often air 2 episodes a night, and some skip Friday and Saturday. Korean dramas usually air 1 episode on two fixed days a week. Japanese dramas and anime air 1 episode a week. &quot;Enter your own&quot; has these patterns as one-tap presets that you can then edit.</p></details>
+<details><summary>What is paid early access?</summary><p>An extra purchase on Chinese platforms. VIP members pay once more to watch episodes before their release date, often unlocking everything up to the finale in the second half of the run. The calendar marks the day it opens as Early access, and you can add it yourself under &quot;Adjust the estimate&quot;.</p></details>
+<details><summary>Will my calendar update if the schedule changes?</summary><p>For dramas on the list, tap Subscribe and your iPhone, Mac or Google calendar updates when we change the dates (Google Calendar syncs about every 12 to 24 hours). Downloaded .ics files and dramas you enter yourself do not update, so come back and download again. No sign-up needed.</p></details>
 </section>
 
 <section data-sec="more">
@@ -193,6 +215,6 @@
 </main>
 </div>
 <footer>編織日和 Knitting Hiyori · <a href="https://knittinghiyori.com/">knittinghiyori.com</a> · <a href="https://story.knittinghiyori.com/">Story.</a></footer>
-<script src="/drama/calendar/calendar.js?v=2" defer></script>
+<script src="/drama/calendar/calendar.js?v=3" defer></script>
 </body>
 </html>

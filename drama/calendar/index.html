@@ -16,7 +16,7 @@
 <!-- Google AdSense（只有手動廣告：不帶 ?client=） -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})});</script>
-<meta name="spec-version" content="core-v1.7/story-v1.3.1">
+<meta name="spec-version" content="core-v1.11.1/story-v1.3.1">
 <!-- GA4（故事站標準追蹤） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
@@ -29,8 +29,8 @@
 <script src="/hy-story.js"></script>
 <script>gtag("set",{content_group:"story",work:"drama-calendar",page_lang:"zh-Hant",page_title:"追劇|追劇日曆計算機|算更新日與大結局"});</script>
 
-<title>追劇日曆計算機｜陸劇、日劇幾點更新、第幾集、大結局哪天一次算</title>
-<meta name="description" content="陸劇、日劇都能算。選一部劇或自己輸入開播日與集數，馬上算出每天更新第幾集、VIP 和 Netflix 各看到哪、大結局是哪一天，官方還沒公布的停更、加更、超點也能自己調整，還能一鍵加到 Google 日曆。">
+<title>追劇日曆計算機｜陸劇、韓劇、日劇幾點更新、第幾集、大結局一次算</title>
+<meta name="description" content="追劇日曆一次算好：選正在播的陸劇，或自己輸入開播日、總集數與更新頻率，算出每天更新第幾集、VIP 和非會員各看到哪、哪天大結局；可下載或訂閱 .ics 行事曆，官方改檔自動更新。">
 <link rel="canonical" href="https://story.knittinghiyori.com/drama/calendar/">
 <link rel="alternate" hreflang="zh-Hant" href="https://story.knittinghiyori.com/drama/calendar/">
 <link rel="alternate" hreflang="ja" href="https://story.knittinghiyori.com/drama/calendar/ja/">
@@ -38,7 +38,7 @@
 <link rel="alternate" hreflang="x-default" href="https://story.knittinghiyori.com/drama/calendar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="追劇日曆計算機｜每天更新第幾集、哪天大結局">
-<meta property="og:description" content="選劇或自己輸入，算出更新表與大結局日，一鍵加到行事曆。">
+<meta property="og:description" content="選劇或自己輸入，算出追劇日曆與大結局日，訂閱行事曆官方改檔自動更新。">
 <meta property="og:url" content="https://story.knittinghiyori.com/drama/calendar/">
 <meta property="og:image" content="https://story.knittinghiyori.com/drama/calendar/og.jpg">
 <meta property="og:locale" content="zh_TW">
@@ -49,17 +49,19 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!--dc-font:start--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&amp;display=swap&amp;text=%E3%80%82%E4%BA%8B%E4%BA%AE%E4%BE%86%E5%88%9D%E5%89%8D%E5%8A%87%E5%95%8F%E5%9B%9E%E5%A4%9A%E5%AB%81%E5%B8%B8%E6%80%8E%E6%88%80%E6%8A%98%E6%94%B6%E6%95%85%E6%97%A5%E6%9B%86%E6%9B%B4%E6%9C%88%E6%A9%9F%E6%AD%A1%E7%94%A8%E7%9A%84%E7%9B%AE%E7%AE%97%E8%A6%8B%E8%A8%88%E8%BF%8E%E8%BF%BD%E9%87%91%E9%87%B5%E9%8C%84%E9%A1%8C%E9%BA%BC%EF%BC%8C"><!--dc-font:end-->
-<link rel="stylesheet" href="/drama/calendar/calendar.css?v=2">
+<!--dc-font:start--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&amp;display=swap&amp;text=%E3%80%82%E4%BA%8B%E4%BA%AE%E4%BE%86%E5%88%9D%E5%89%8D%E5%8A%87%E5%8F%A4%E5%95%8F%E5%9B%9E%E5%A4%9A%E5%AB%81%E5%B8%B8%E6%80%8E%E6%88%80%E6%8A%98%E6%94%B6%E6%95%85%E6%97%A5%E6%9B%86%E6%9B%B4%E6%9C%88%E6%A8%82%E6%A9%9F%E6%AD%A1%E7%94%A8%E7%9A%84%E7%9B%AE%E7%AE%97%E8%8F%AF%E8%A6%8B%E8%A8%88%E8%BF%8E%E8%BF%BD%E9%87%91%E9%87%B5%E9%8C%84%E9%A1%8C%E9%A2%A8%E9%BA%BC%EF%BC%8C"><!--dc-font:end-->
+<link rel="stylesheet" href="/drama/calendar/calendar.css?v=3">
+<!--dc-app-ld:start-->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"追劇日曆計算機","url":"https://story.knittinghiyori.com/drama/calendar/","applicationCategory":"EntertainmentApplication","operatingSystem":"All","inLanguage":"zh-Hant-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "追劇日曆計算機", "url": "https://story.knittinghiyori.com/drama/calendar/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "All", "inLanguage": "zh-Hant-TW", "dateModified": "2026-12-02", "featureList": ["選正在播的陸劇，算出每天更新第幾集與大結局日", "自己輸入開播日、總集數、更新頻率與更新星期，任何劇都能算", "陸劇 VIP、衛視、韓劇、日劇常見播法一鍵套用", "會員與非會員、各平台進度分開顯示", "停更日、超前點播（超點）可自己調整", "下載 .ics 行事曆或訂閱自動更新的行事曆", "大結局一鍵加到 Google 日曆"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "publisher": {"@type": "Organization", "name": "編織日和 Knitting Hiyori", "url": "https://knittinghiyori.com/"}}
 </script>
+<!--dc-app-ld:end-->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Story.","item":"https://story.knittinghiyori.com/"},{"@type":"ListItem","position":2,"name":"追劇日曆計算機","item":"https://story.knittinghiyori.com/drama/calendar/"}]}
 </script>
 <!--dc-faq-ld:start-->
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "計算機算出來的日期準嗎？", "acceptedAnswer": {"@type": "Answer", "text": "官方追劇日曆有公布的日期照官方；官方還沒排到的日子，本站照最近的更新速度推算，月曆上用灰字標「推算」。遇到停播或加更，會依官方公告更新；你先知道消息的話，也可以在「調整推算」自己改每次幾集、停更日和超點。"}}, {"@type": "Question", "name": "VIP 和一般會員進度不一樣怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "可以切換平台，每個平台各自顯示看到第幾集。標「本站推測」的平台（例如 Netflix）是照過去的上架方式推測，實際時間以 App 為準。"}}, {"@type": "Question", "name": "清單裡沒有我在追的劇怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "點「自己輸入」，填開播日、總集數、首播日上線幾集、之後每次幾集和更新的星期，就能算出完整日曆，也能複製連結分享給朋友。"}}, {"@type": "Question", "name": "加到行事曆之後，官方改檔會自動更新嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。Google 日曆按鈕只加大結局那一天；下載的 .ics 每個更新日一筆，不用註冊。官方改檔時回到這頁重新下載就好。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "計算機算出來的日期準嗎？", "acceptedAnswer": {"@type": "Answer", "text": "官方追劇日曆有公布的日期照官方；官方還沒排到的日子，本站照最近的更新速度推算，月曆上用灰字標「推算」。遇到停播或加更，會依官方公告更新；你先知道消息的話，也可以在「調整推算」自己改每次幾集、停更日和超點。"}}, {"@type": "Question", "name": "VIP 和一般會員進度不一樣怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "可以切換平台，每個平台各自顯示看到第幾集。標「本站推測」的平台（例如 Netflix）是照過去的上架方式推測，實際時間以 App 為準。"}}, {"@type": "Question", "name": "清單裡沒有我在追的劇怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "點「自己輸入」，填開播日、總集數、首播日上線幾集、之後每次幾集和更新的星期，就能算出完整日曆，也能複製連結分享給朋友。"}}, {"@type": "Question", "name": "陸劇、韓劇、日劇通常怎麼更新？", "acceptedAnswer": {"@type": "Answer", "text": "陸劇在網路平台多半首播 3 到 4 集、之後每天 1 到 2 集，SVIP 或 VIP 會比非會員快幾集；衛視常是每晚 2 集，有些台週五、週六不播。韓劇大多每週固定兩天各 1 集，日劇和動畫每週 1 集。「自己輸入」裡有這幾種常見播法，點一下就能套用，再改成實際的數字。"}}, {"@type": "Question", "name": "超點（超前點播）是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "陸劇平台的加購方案：VIP 會員再付一次費用，就能提前看到還沒照日曆更新的集數，常在播出中後段開放、一次解鎖到大結局。計算機的月曆用「超點」標出開放日，知道新消息也能在「調整推算」自己加。"}}, {"@type": "Question", "name": "加到行事曆之後，官方改檔會自動更新嗎？", "acceptedAnswer": {"@type": "Answer", "text": "清單裡的劇按「訂閱」就會自動更新：本站依官方公告改檔後，iPhone、Mac 或 Google 日曆會跟著更新（Google 日曆大約半天到一天同步一次）。「Google 日曆加大結局」只加大結局那一天；下載的 .ics 和自己輸入的劇不會自動更新，改檔時回到這頁重新下載就好。都不用註冊。"}}]}
 </script>
 <!--dc-faq-ld:end-->
 </head>
@@ -78,7 +80,7 @@
 <main>
 <section data-sec="tool">
 <h1>追劇日曆計算機</h1>
-<p class="dc-lead">每天更新第幾集、VIP 和 Netflix 各看到哪、哪天大結局，選一部劇馬上算好，還能加到行事曆。</p>
+<p class="dc-lead">陸劇、韓劇、日劇都能用的追劇日曆：每天更新第幾集、VIP 和非會員各看到哪、哪天大結局，選一部劇馬上算好；清單沒有的劇，自己輸入開播日和集數也能算。</p>
 
 <div class="dc-app" id="dc-app">
   <div class="dc-row" id="dc-pick-row">
@@ -88,6 +90,7 @@
   <details class="dc-manual" id="dc-manual-box">
     <summary data-interact="manual_open">清單沒有？自己輸入</summary>
     <form class="dc-form" id="dc-manual" novalidate>
+      <div class="full dc-presets" id="dc-presets" role="group" aria-labelledby="dc-preset-h"><p class="dc-preset-h" id="dc-preset-h">常見播法，點一下套用：</p><button type="button" class="dc-chip" data-preset="cn_vip" data-interact="preset_cn_vip" aria-pressed="false">陸劇平台 VIP</button><button type="button" class="dc-chip" data-preset="cn_tv" data-interact="preset_cn_tv" aria-pressed="false">陸劇衛視</button><button type="button" class="dc-chip" data-preset="kr" data-interact="preset_kr" aria-pressed="false">韓劇</button><button type="button" class="dc-chip" data-preset="jp" data-interact="preset_jp" aria-pressed="false">日劇・動畫</button><p class="dc-preset-note" id="dc-preset-note" role="status" hidden></p></div>
       <label class="full">劇名（選填）<input type="text" id="dc-m-title" maxlength="40" autocomplete="off"></label>
       <label>開播日<input type="date" id="dc-m-start" required></label>
       <label>總集數<input type="number" id="dc-m-eps" min="1" max="500" inputmode="numeric" required></label>
@@ -97,6 +100,9 @@
         <label><input type="checkbox" name="wd" value="1" checked>一</label><label><input type="checkbox" name="wd" value="2" checked>二</label><label><input type="checkbox" name="wd" value="3" checked>三</label><label><input type="checkbox" name="wd" value="4" checked>四</label><label><input type="checkbox" name="wd" value="5" checked>五</label><label><input type="checkbox" name="wd" value="6" checked>六</label><label><input type="checkbox" name="wd" value="0" checked>日</label>
       </fieldset>
       <label>更新時間（選填）<input type="time" id="dc-m-time"></label>
+      <label>非會員慢幾集（選填）<input type="number" id="dc-m-behind" min="0" max="50" inputmode="numeric" placeholder="0"></label>
+      <div class="full dc-skip-row"><label>停更日期（選填）<input type="date" id="dc-m-skip"></label><button class="dc-btn ghost" type="button" id="dc-m-skip-add" data-interact="manual_skip">加入停更日</button></div>
+      <ul class="dc-skips full" id="dc-m-skips"></ul>
       <div class="full"><button class="dc-btn" type="submit" data-interact="manual_input">算出追劇日曆</button></div>
     </form>
   </details>
@@ -136,6 +142,15 @@
       <button class="dc-btn ghost" type="button" id="dc-ics" data-interact="download_ics">下載完整行事曆（.ics）</button>
       <button class="dc-btn ghost" type="button" id="dc-share" data-interact="copy_share">分享這份日曆</button>
     </div>
+    <div class="dc-sub" id="dc-sub" hidden>
+      <p class="dc-sub-h">訂閱這部劇的行事曆：官方改檔，自動更新</p>
+      <div class="dc-actions">
+        <a class="dc-btn" id="dc-sub-apple" href="https://story.knittinghiyori.com/drama/calendar/" data-interact="subscribe_apple">iPhone／Mac 訂閱</a>
+        <a class="dc-btn ghost" id="dc-sub-google" href="https://calendar.google.com/" target="_blank" rel="noopener" data-interact="subscribe_google">Google 日曆訂閱</a>
+        <button class="dc-btn ghost" type="button" id="dc-sub-copy" data-interact="subscribe_copy">複製訂閱網址</button>
+      </div>
+      <small>訂閱的是官方日曆加本站推算（不含你在這頁的調整）。本站依官方公告改檔後，行事曆會自己更新；Google 日曆大約半天到一天同步一次。</small>
+    </div>
     <a class="dc-more" id="dc-more" href="https://knittinghiyori.com/category/slow-living-learning/story/" data-cta="dc_article" hidden>看追劇日曆全文</a>
     <div class="dc-aff" id="dc-aff" hidden>
       <p>追完想去取景地走走？</p>
@@ -150,11 +165,16 @@
 <h2>目前收錄的劇</h2>
 <!--dc-list:start-->
 <ul class="dc-list">
-<li><a href="https://story.knittinghiyori.com/drama/calendar/?d=where-the-mask-ends" data-cta="dc_list_where-the-mask-ends">嫁金釵</a>（播出中）・<a href="https://knittinghiyori.com/where-the-mask-ends/" data-cta="dc_article_where-the-mask-ends">追劇日曆文章</a></li>
-<li><a href="https://story.knittinghiyori.com/drama/calendar/?d=welcome-back-first-love" data-cta="dc_list_welcome-back-first-love">歡迎回來，初戀。</a>（播出中）・<a href="https://knittinghiyori.com/welcome-back-first-love/" data-cta="dc_article_welcome-back-first-love">追劇日曆文章</a></li>
-<li><a href="https://story.knittinghiyori.com/drama/calendar/?d=when-i-meet-the-moon" data-cta="dc_list_when-i-meet-the-moon">折月亮</a>（播出中）・<a href="https://knittinghiyori.com/when-i-meet-the-moon-drama-calendar/" data-cta="dc_article_when-i-meet-the-moon">追劇日曆文章</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/?d=the-melody-of-love" data-cta="dc_list_the-melody-of-love">古樂風華錄</a>（播出中・全 40 集・推算大結局 12/18（五））</li>
+</ul>
+<h3 class="dc-list-h">已完結</h3>
+<ul class="dc-list">
+<li><a href="https://story.knittinghiyori.com/drama/calendar/?d=where-the-mask-ends" data-cta="dc_list_where-the-mask-ends">嫁金釵</a>（全 30 集・大結局 11/9（一））・<a href="https://knittinghiyori.com/where-the-mask-ends/" data-cta="dc_article_where-the-mask-ends">追劇日曆文章</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/?d=welcome-back-first-love" data-cta="dc_list_welcome-back-first-love">歡迎回來，初戀。</a>（全 8 集・大結局 11/26（四））・<a href="https://knittinghiyori.com/welcome-back-first-love/" data-cta="dc_article_welcome-back-first-love">追劇日曆文章</a></li>
+<li><a href="https://story.knittinghiyori.com/drama/calendar/?d=when-i-meet-the-moon" data-cta="dc_list_when-i-meet-the-moon">折月亮</a>（全 27 集・大結局 11/20（五））・<a href="https://knittinghiyori.com/when-i-meet-the-moon-drama-calendar/" data-cta="dc_article_when-i-meet-the-moon">追劇日曆文章</a></li>
 </ul>
 <!--dc-list:end-->
+<p class="dc-updated"><!--dc-updated:start-->劇清單更新：2026-12-02<!--dc-updated:end--></p>
 <p>每週會新增一部正在播的陸劇或日劇，播出期間依官方公告更新日期。</p>
 </section>
 
@@ -163,7 +183,7 @@
 <ol class="dc-steps">
   <li>從清單選一部劇；清單沒有的劇，點「自己輸入」填開播日和集數。</li>
   <li>看最上方的「今天」：每個平台目前看到第幾集、下次哪天更新、還有幾天大結局。</li>
-  <li>想被提醒就按「Google 日曆加大結局」，或下載完整行事曆，每個更新日都有一筆。</li>
+  <li>想被提醒就按「訂閱」，官方改檔時行事曆會自動更新；也可以只把大結局加到 Google 日曆，或下載完整行事曆，每個更新日一筆。</li>
 </ol>
 </section>
 
@@ -178,7 +198,9 @@
 <details><summary>計算機算出來的日期準嗎？</summary><p>官方追劇日曆有公布的日期照官方；官方還沒排到的日子，本站照最近的更新速度推算，月曆上用灰字標「推算」。遇到停播或加更，會依官方公告更新；你先知道消息的話，也可以在「調整推算」自己改每次幾集、停更日和超點。</p></details>
 <details><summary>VIP 和一般會員進度不一樣怎麼辦？</summary><p>可以切換平台，每個平台各自顯示看到第幾集。標「本站推測」的平台（例如 Netflix）是照過去的上架方式推測，實際時間以 App 為準。</p></details>
 <details><summary>清單裡沒有我在追的劇怎麼辦？</summary><p>點「自己輸入」，填開播日、總集數、首播日上線幾集、之後每次幾集和更新的星期，就能算出完整日曆，也能複製連結分享給朋友。</p></details>
-<details><summary>加到行事曆之後，官方改檔會自動更新嗎？</summary><p>不會。Google 日曆按鈕只加大結局那一天；下載的 .ics 每個更新日一筆，不用註冊。官方改檔時回到這頁重新下載就好。</p></details>
+<details><summary>陸劇、韓劇、日劇通常怎麼更新？</summary><p>陸劇在網路平台多半首播 3 到 4 集、之後每天 1 到 2 集，SVIP 或 VIP 會比非會員快幾集；衛視常是每晚 2 集，有些台週五、週六不播。韓劇大多每週固定兩天各 1 集，日劇和動畫每週 1 集。「自己輸入」裡有這幾種常見播法，點一下就能套用，再改成實際的數字。</p></details>
+<details><summary>超點（超前點播）是什麼？</summary><p>陸劇平台的加購方案：VIP 會員再付一次費用，就能提前看到還沒照日曆更新的集數，常在播出中後段開放、一次解鎖到大結局。計算機的月曆用「超點」標出開放日，知道新消息也能在「調整推算」自己加。</p></details>
+<details><summary>加到行事曆之後，官方改檔會自動更新嗎？</summary><p>清單裡的劇按「訂閱」就會自動更新：本站依官方公告改檔後，iPhone、Mac 或 Google 日曆會跟著更新（Google 日曆大約半天到一天同步一次）。「Google 日曆加大結局」只加大結局那一天；下載的 .ics 和自己輸入的劇不會自動更新，改檔時回到這頁重新下載就好。都不用註冊。</p></details>
 </section>
 
 <section data-sec="more">
@@ -193,6 +215,6 @@
 </main>
 </div>
 <footer>編織日和 · <a href="https://knittinghiyori.com/">knittinghiyori.com</a> · <a href="https://story.knittinghiyori.com/">Story.</a></footer>
-<script src="/drama/calendar/calendar.js?v=2" defer></script>
+<script src="/drama/calendar/calendar.js?v=3" defer></script>
 </body>
 </html>
