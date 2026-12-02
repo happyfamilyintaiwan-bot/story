@@ -37,7 +37,7 @@ for ep_block in re.split(r'<p class="wb-ep">', zh)[1:]:
     ZH_EPS.append(cards)
 
 # ---- 播出進度（每集更新） ----
-STATUS = {'aired': 3, 'total': 8}
+STATUS = {'aired': 8, 'total': 8}
 
 EPISODES = {
     'ja': ['金髪ヤンキーと10年ぶりの再会', '10年越しの秘めた想い', '「好き」の正体'],
@@ -243,7 +243,7 @@ T = {
         'h1': '10年たっても、<br><em>となり</em>に座る人がいる',
         'lede': 'ドラマ『おかえり、初恋。』では、高校時代いつもひとりだった2人が、10年後の同窓会で再会します。10年後に起きる出来事の多くは、高校時代のある一日への返事のよう。下の回想カードをめくって、同じ瞬間の10年前と10年後を見比べてみてください。',
         'status_h': '放送状況',
-        'status': '第{a}話まで放送済み。第4話は10月29日（木）深夜放送',
+        'status': '全{t}話の放送が終了しました（最終回は11月26日（木）深夜）',
         'status_aria': '全{t}話中{a}話放送済み',
         'btn_article': '放送スケジュール：全8話の放送日と最終回',
         'btn_cal': 'ドラマ配信スケジュール計算で予定に追加',
@@ -254,7 +254,7 @@ T = {
         'flip_front': '10年後へめくる ↻', 'flip_back': '10年前に戻す ↻',
         'done': '全部の思い出をめくりました。10年前の言葉に、10年後の返事が届いています。',
         'done_btn': '各話のときめきシーンを見る（放送スケジュール記事）',
-        'later': '1話放送されるごとに、回想カードを追加します。第4話（10月29日（木）深夜放送）のあと更新予定です。',
+        'later': '全話の放送が終わりました。第4話から第8話の回想カードは順次追加します。',
         'ad': '広告',
         'h2_people': '登場人物：はじまりの関係',
         'people': [('山根詩織', '林芽亜里', '25歳、内向的な会社員。高校時代はクラスでいつもひとりだった。'),
@@ -269,13 +269,13 @@ T = {
         'disc': 'このページにはGoogle AdSenseの広告が表示されます。',
         'h2_faq': 'よくある質問',
         'faq': [('faq_episodes', '『おかえり、初恋。』は全何話？最終回はいつ？',
-                 '全8話。MBSで毎週木曜深夜1:29から放送されています。途中で休止がなければ、第8話（最終回）は11月26日（木）深夜に放送されます。'),
+                 '全8話。MBSで毎週木曜深夜1:29から放送されました。第8話（最終回）は11月26日（木）深夜に放送され、完結しました。'),
                 ('faq_timeline', '『おかえり、初恋。』の10年前と10年後は、何を描いている？',
                  '山根詩織と田口涼介は、高校時代クラスでいつもひとりだった2人。10年後、同窓会で再会します。物語は高校時代と現在の2つの時間を行き来し、10年後の場面の多くが高校時代の出来事に呼応しています。'),
                 ('faq_manga', '『おかえり、初恋。』の原作は？',
                  'かめみずとらの同名漫画『おかえり、初恋。』が原作です。2021年にXで発表され、2026年10月時点で単行本は第7巻まで刊行、現在も連載中。台湾では青文出版社から中国語版が出ています。'),
                 ('faq_update', '回想カードはいつ追加される？',
-                 '1話放送されるごとに、10年前と10年後の回想カードを追加します。放送日と各話のサブタイトルは、放送スケジュールの記事で確認できます。')],
+                 '全話の放送は終わりました。第4話以降の10年前と10年後の回想カードは、順次追加します。放送日と各話のサブタイトルは、放送スケジュールの記事で確認できます。')],
         'h2_more': '続けて読む',
         'more': [('wb_article_more', 'article', '『おかえり、初恋。』放送スケジュール', '全8話の放送日と最終回の日付'),
                  ('wb_calendar_more', 'cal', 'ドラマ配信スケジュール計算', '放送日をワンタップでGoogleカレンダーに追加'),
@@ -295,8 +295,8 @@ T = {
         'hero_alt': 'Key visual for the Japanese drama Welcome Back, First Love: Kohei Higuchi and Meari Hayashi against blurred city lights, with the handwritten title',
         'h1': 'Some people are still<br>sitting <em>next to you</em><br>ten years later',
         'lede': 'In the Japanese drama Welcome Back, First Love (おかえり、初恋。), two classmates who were always on their own in high school meet again at a reunion ten years later. So much of what happens now answers a day from back then. Flip the cards below to see the same moment, ten years apart.',
-        'status_h': 'ON AIR',
-        'status': 'Episodes 1–{a} have aired. Episode 4 airs late Thursday, Oct 29 (Japan time)',
+        'status_h': 'BROADCAST',
+        'status': 'All {t} episodes have aired. The finale aired late Thursday, Nov 26 (Japan time)',
         'status_aria': '{a} of {t} episodes aired',
         'btn_article': 'Episode guide: all 8 air dates and the finale',
         'btn_cal': 'Add the air dates to your calendar',
@@ -307,7 +307,7 @@ T = {
         'flip_front': 'Flip to ten years later ↻', 'flip_back': 'Flip back to then ↻',
         'done': 'You’ve flipped every memory. Everything said ten years ago got its answer ten years later.',
         'done_btn': 'See each episode’s best moments (episode guide)',
-        'later': 'New cards are added after each episode airs. Next update after Episode 4 (late Thursday, Oct 29, Japan time).',
+        'later': 'The series has finished airing. Cards for Episodes 4–8 will be added over time.',
         'ad': 'Advertisement',
         'h2_people': 'Who’s who at the start',
         'people': [('Shiori Yamane', 'Meari Hayashi', '25, a shy office worker. In high school she was always on her own in class.'),
@@ -322,13 +322,13 @@ T = {
         'disc': 'This page shows Google AdSense ads.',
         'h2_faq': 'FAQ',
         'faq': [('faq_episodes', 'How many episodes does Welcome Back, First Love have, and when is the finale?',
-                 'It has 8 episodes. It airs on MBS in Japan every Thursday at 1:29 a.m. late night (technically early Friday, Japan time). If there are no breaks, the finale, Episode 8, airs late Thursday, November 26.'),
+                 'It has 8 episodes. It aired on MBS in Japan every Thursday at 1:29 a.m. late night (technically early Friday, Japan time). The finale, Episode 8, aired late Thursday, November 26.'),
                 ('faq_timeline', 'What do the “ten years ago” and “ten years later” parts of Welcome Back, First Love show?',
                  'Shiori Yamane and Ryosuke Taguchi were the two kids in their high school class who were always on their own. Ten years later, they meet again at a class reunion. The story moves back and forth between high school and now, and many present-day scenes echo something that happened back then.'),
                 ('faq_manga', 'What is Welcome Back, First Love based on?',
                  'It is based on the manga of the same name by Kamemizu Tora (おかえり、初恋。). It first appeared on X in 2021; as of October 2026 the Japanese edition is up to volume 7 and still ongoing. A Traditional Chinese edition is published in Taiwan by Ching Win Publishing.'),
                 ('faq_update', 'When are new memory cards added?',
-                 'New then-and-now cards are added after each episode airs. For air dates and episode titles, see the episode guide article.')],
+                 'The series has finished airing; then-and-now cards for Episode 4 onward will be added over time. For air dates and episode titles, see the episode guide article.')],
         'h2_more': 'Keep reading',
         'more': [('wb_article_more', 'article', 'Welcome Back, First Love episode guide', 'All 8 air dates and the finale date'),
                  ('wb_calendar_more', 'cal', 'Drama Episode Schedule Calculator', 'Add release days to Google Calendar in one tap'),
@@ -408,7 +408,7 @@ def build(lang):
                      for cid, dest, h, s in t['more'])
     alt_names = [x for x in ['おかえり、初恋。', 'Welcome Back, First Love', '歡迎回來，初戀。'] if x != t['name']]
     ld_series = {'@context': 'https://schema.org', '@type': 'TVSeries', 'name': t['name'], 'alternateName': alt_names,
-                 'inLanguage': 'ja', 'numberOfEpisodes': STATUS['total'], 'startDate': '2026-10-08', 'genre': ['Romance', 'Drama'],
+                 'inLanguage': 'ja', 'numberOfEpisodes': STATUS['total'], 'startDate': '2026-10-08', 'endDate': '2026-11-26', 'genre': ['Romance', 'Drama'],
                  'actor': [{'@type': 'Person', 'name': 'Kohei Higuchi' if lang == 'en' else '樋口幸平'},
                            {'@type': 'Person', 'name': 'Meari Hayashi' if lang == 'en' else '林芽亜里'}],
                  'author': {'@type': 'Person', 'name': 'Kamemizu Tora' if lang == 'en' else 'かめみずとら'},
