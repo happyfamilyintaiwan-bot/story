@@ -140,7 +140,7 @@
       checked: function (s) { return '本站最後核對：' + s; },
       notFound: '找不到這部劇，請從清單選一部，或自己輸入。',
       noList: '劇清單暫時讀不到，可以先自己輸入。',
-      pick: '選一部劇',
+      pick: '選一部完結劇範例',
       bad: '請填開播日，集數與每次更新集數要大於 0。',
       evt: function (t, a, b) { return t + ' ' + T.ep(a, b) + '更新'; },
       evtFinale: function (t) { return t + ' 大結局'; },
@@ -151,7 +151,8 @@
       skipOfficial: function (e) { return T.date(e) + '以前是官方已公布的日子，不能改；請選之後的日期。'; },
       unlock: '超點', adjusted: '已套用你的調整（只改官方還沒公布的日子）', skipped: '停更',
       shareText: function (t) { return '《' + t + '》追劇日曆：每天更新第幾集、哪天大結局'; },
-      ended: '已完結', member: '會員', free: '非會員', subCopied: '已複製訂閱網址，貼到行事曆的「用網址新增」就好',
+      ended: '已完結', member: '會員', free: '非會員', kind: { cn: '陸劇', jp: '日劇' }, example: '範例',
+      copied2: function (t) { return '已帶入《' + t + '》的播法，換成你的劇的開播日和總集數，再按「算出追劇日曆」。'; },
       preset: {
         cn_vip: '已套用：首播 4 集、之後每天 2 集。實際集數以平台公告為準，可以再改。',
         cn_tv: '已套用：每晚 2 集、週日到週四播（週五、週六停）。',
@@ -176,7 +177,7 @@
       checked: function (s) { return 'Last checked: ' + s; },
       notFound: 'We could not find that drama. Pick one from the list or enter your own.',
       noList: 'The drama list could not load. You can still enter your own.',
-      pick: 'Choose a drama',
+      pick: 'Choose a finished drama',
       bad: 'Add a premiere date. Episodes and episodes per update must be more than 0.',
       evt: function (t, a, b) { return t + ' ' + T.ep(a, b); },
       evtFinale: function (t) { return t + ' finale'; },
@@ -188,7 +189,8 @@
       skipOfficial: function (e) { return 'Dates up to ' + T.date(e) + ' are official and cannot be changed. Pick a later date.'; },
       unlock: 'Early access', adjusted: 'Your changes are applied (only to dates not announced yet)', skipped: 'Break',
       shareText: function (t) { return t + ' episode schedule: what airs each day and when it ends'; },
-      ended: 'finished', member: 'Members', free: 'Free viewers', subCopied: 'Subscription link copied. Paste it into your calendar app under "Add calendar from URL".',
+      ended: 'finished', member: 'Members', free: 'Free viewers', kind: { cn: 'C-drama', jp: 'J-drama' }, example: 'example',
+      copied2: function (t) { return 'The release pattern of ' + t + ' is filled in. Change the premiere date and episode count to your drama, then tap Calculate.'; },
       preset: {
         cn_vip: 'Applied: 4 episodes on day one, then 2 a day. Check the platform for the real numbers and edit if needed.',
         cn_tv: 'Applied: 2 episodes a night, Sunday to Thursday (no Friday or Saturday).',
@@ -213,7 +215,7 @@
       checked: function (s) { return '最終確認日：' + s; },
       notFound: 'このドラマが見つかりません。リストから選ぶか、自分で入力してください。',
       noList: 'ドラマリストを読み込めませんでした。自分で入力することはできます。',
-      pick: 'ドラマを選ぶ',
+      pick: '配信終了ドラマを選ぶ',
       bad: '配信開始日を入力してください。話数と1回の配信話数は1以上にしてください。',
       evt: function (t, a, b) { return t + ' ' + T.ep(a, b) + '配信'; },
       evtFinale: function (t) { return t + ' 最終回'; },
@@ -224,7 +226,8 @@
       skipOfficial: function (e) { return T.date(e) + 'までは公式発表済みのため変更できません。それ以降の日付を選んでください。'; },
       unlock: '先行', adjusted: '調整を反映しています（公式未発表の日だけ）', skipped: '休止',
       shareText: function (t) { return '『' + t + '』配信スケジュール：毎日何話まで、最終回はいつ'; },
-      ended: '配信終了', member: '会員', free: '無料会員', subCopied: '購読URLをコピーしました。カレンダーアプリの「URLで追加」に貼り付けてください。',
+      ended: '配信終了', member: '会員', free: '無料会員', kind: { cn: '中国ドラマ', jp: '日本ドラマ' }, example: 'の例',
+      copied2: function (t) { return '『' + t + '』の配信パターンを入れました。配信開始日と全話数をあなたのドラマに変えて「スケジュールを計算」を押してください。'; },
       preset: {
         cn_vip: '反映しました：初回4話、その後は毎日2話。実際の話数は配信サービスの告知を確認して、必要なら直してください。',
         cn_tv: '反映しました：毎晩2話、日曜〜木曜（金・土は休み）。',
@@ -294,6 +297,7 @@
   var base = null, adj = null;  // base＝原始資料，drama＝套用調整後
 
   function title(d) { return titleOf(d, LANG); }
+  function exampleLabel(d) { var k = T.kind[d.kind] || ''; return LANG === 'en' ? (k ? k + ' ' : '') + T.example : (LANG === 'ja' ? k + T.example : k + T.example); }
   function pname(p) { return pnameOf(p, LANG); }
   function esc(s) { return String(s).replace(/[<>"']/g, function (c) { return { '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -316,7 +320,7 @@
     var order = { airing: 0, upcoming: 1, ended: 2 };
     var sorted = list.slice().sort(function (a, b) { return (order[a.status] || 0) - (order[b.status] || 0); });
     sel.innerHTML = '<option value="">' + esc(T.pick) + '</option>' + sorted.map(function (d) {
-      return '<option value="' + esc(d.id) + '">' + esc(title(d)) + (d.status === 'ended' ? T.paren(T.ended) : '') + '</option>';
+      return '<option value="' + esc(d.id) + '">' + esc(title(d)) + (d.status === 'ended' ? T.paren(exampleLabel(d)) : '') + '</option>';
     }).join('');
   }
 
@@ -423,24 +427,7 @@
       g.href = 'https://calendar.google.com/calendar/render?' + q.toString();
       g.hidden = false;
     } else g.hidden = true;
-    renderSub();
-  }
-
-  // ---------- 訂閱行事曆（sync.py 產生的固定網址，官方改檔後自動更新） ----------
-  function subPath() { return '/drama/calendar/ics/' + drama.id + '/' + pid + (LANG === 'zh' ? '' : '.' + LANG) + '.ics'; }
-  function renderSub() {
-    var box = $('dc-sub');
-    box.hidden = isManual || base.status === 'ended';
-    if (box.hidden) return;
-    var host = 'story.knittinghiyori.com', web = 'webcal://' + host + subPath();
-    $('dc-sub-apple').href = web;
-    $('dc-sub-google').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(web);
-  }
-  function copySub() {
-    var url = 'https://story.knittinghiyori.com' + subPath();
-    var done = function () { msg(T.subCopied); setTimeout(function () { msg(''); }, 4000); };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('', url); });
-    else prompt('', url);
+    $('dc-copy').hidden = isManual;
   }
 
   // ---------- 調整推算 ----------
@@ -459,7 +446,7 @@
   }
   function renderAdjust() {
     var box = $('dc-adj');
-    var root = isManual ? null : rootPlatform(base, pid);
+    var root = isManual || base.status === 'ended' ? null : rootPlatform(base, pid);
     box.hidden = !root || !root.after;
     if (box.hidden) return;
     var a = adj || {}, after = root.after;
@@ -536,6 +523,19 @@
     kr: { f: 1, p: 1, w: [6, 0] },
     jp: { f: 1, p: 1, w: 'start' }
   };
+  // 範例劇 → 自己輸入：首播集數、最常見的每次集數與星期、非會員差幾集
+  function copyPattern() {
+    var p = findPlatform(base, pid), root = rootPlatform(base, pid), ph = root.phases || [];
+    var main = root.after || ph.reduce(function (m, x) { return !m || diffDays(x.from, x.to) > diffDays(m.from, m.to) ? x : m; }, null) || ph[0];
+    var time = p.time || base.time || '';
+    setManual({ t: '', s: '', e: '', f: ph.length ? ph[0].perDay : main.perDay, p: main.perDay, w: main.days || [],
+      h: /^([01]\d|2[0-3]):\d\d$/.test(time) ? time : '', b: p.sameAs && p.behindEps > 0 ? p.behindEps : 0, k: [] });
+    document.querySelectorAll('#dc-manual [data-preset]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    var n = $('dc-preset-note'); n.textContent = T.copied2(title(base)); n.hidden = false;
+    var box = $('dc-manual-box'); box.open = true;
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('dc-m-start').focus({ preventScroll: true });
+  }
   function applyPreset(key) {
     var pr = PRESETS[key]; if (!pr) return;
     var w = pr.w === 'start' ? [weekday($('dc-m-start').value || localToday())] : pr.w;
@@ -588,6 +588,7 @@
       if (!this.value) return;
       history.replaceState(null, '', location.pathname + '?d=' + encodeURIComponent(this.value));
       choose(this.value); msg('');
+      $('dc-manual-box').open = false;
       render(); syncUrl();
     });
     $('dc-plat').addEventListener('click', function (e) {
@@ -611,7 +612,7 @@
     $('dc-a-apply').addEventListener('click', function () { adj = readAdjust(); saveAdj(); render(); syncUrl(); });
     $('dc-a-reset').addEventListener('click', function () { adj = null; saveAdj(); render(); syncUrl(); });
     $('dc-share').addEventListener('click', share);
-    $('dc-sub-copy').addEventListener('click', copySub);
+    $('dc-copy').addEventListener('click', copyPattern);
     $('dc-presets').addEventListener('click', function (e) {
       var b = e.target.closest('[data-preset]'); if (b) applyPreset(b.getAttribute('data-preset'));
     });
@@ -637,10 +638,12 @@
       if (!list.length) return;
       var id = q.get('d');
       if (id && !choose(id, q.get('p'))) { msg(T.notFound); return; }
-      if (!id && list.length) {
-        var rank = { airing: 0, upcoming: 1, ended: 2 };
-        choose(list.slice().sort(function (x, y) { return (rank[x.status] || 0) - (rank[y.status] || 0); })[0].id);
+      if (!id) {  // 沒帶劇：只有播出中的劇才自動打開，否則留在「自己輸入」
+        var airing = list.filter(function (d) { return d.status === 'airing'; });
+        if (!airing.length) return;
+        choose(airing[0].id);
       }
+      $('dc-manual-box').open = false;
       render();
     };
     fetch('/drama/calendar/dramas.json', { cache: 'no-cache' })

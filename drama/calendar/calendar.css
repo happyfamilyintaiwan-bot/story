@@ -106,13 +106,12 @@ details.dc-adj summary{cursor:pointer;min-height:44px;display:flex;align-items:c
 .dc-badge{display:block;font-size:10.5px;font-weight:700;color:#fff;background:var(--ink);border-radius:4px;padding:0 3px;margin-top:2px;width:max-content;max-width:100%}
 .dc-month td.skip .dc-badge{background:var(--label)}
 .dc-month td.unl{box-shadow:inset 0 -3px 0 var(--ink)}
-/* 常見播法、訂閱行事曆、清單更新日（2026-12） */
+/* 常見播法、範例、頁面更新日（2026-12） */
 .dc-presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dc-preset-h{width:100%;margin:0;font-size:14px;color:var(--label);font-weight:700}
 .dc-preset-note{width:100%;margin:0;font-size:13px;color:var(--sub)}
-.dc-sub{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--block)}
-.dc-sub-h{margin:0;font-weight:700}
-.dc-sub .dc-actions{margin-top:10px}
-.dc-sub small{display:block;color:var(--label);font-size:12px;margin-top:8px}
-.dc-list-h{font-size:15px;margin:18px 0 4px;color:var(--sub)}
 .dc-updated{font-size:13px;color:var(--label)}
+details.dc-manual[open]{margin-top:0;border-top:0;padding-top:0}
+details.dc-manual:first-child{margin-top:0;border-top:0;padding-top:0}
+#dc-pick-row{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.dc-copy-row{margin:14px 0 0}
