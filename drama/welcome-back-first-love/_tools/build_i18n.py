@@ -282,7 +282,7 @@ T = {
                  ('wb_more_the-early-spring', 'spring', '早春晴朗：原作解説', 'もうひとつの「10年」の物語'),
                  ('wb_more_hub', 'hub', 'ストーリー一覧（中国語）', 'ドラマ・小説・漫画のインタラクティブページ')],
         'src': '出典：MBS公式サイト、Real Sound、Wikipedia日本語版。セリフは各話から短く引用し、あらすじは当サイトによる要約です。場面写真：©2026 Welcome back, First love. Production committee, MBS。',
-        'legal': '当サイトはアクセス解析（Google Analytics）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。',
+        'legal': '当サイトはアクセス解析（Google Analytics、Microsoft Clarity）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。',
         'privacy': 'プライバシーポリシー',
     },
     'en': {
@@ -335,7 +335,7 @@ T = {
                  ('wb_more_the-early-spring', 'spring', 'The Early Spring, explained', 'Another story about ten years'),
                  ('wb_more_hub', 'hub', 'All stories (in Chinese)', 'Interactive pages for dramas, novels and manga')],
         'src': 'Sources: MBS official site, Real Sound, Japanese Wikipedia. Lines are short quotes from each episode; English translations and story summaries are our own. Stills: ©2026 Welcome back, First love. Production committee, MBS.',
-        'legal': 'This site uses cookies for analytics (Google Analytics) and ads (Google AdSense), and some links are affiliate links.',
+        'legal': 'This site uses cookies for analytics (Google Analytics, Microsoft Clarity) and ads (Google AdSense), and some links are affiliate links.',
         'privacy': 'Privacy',
     },
 }
