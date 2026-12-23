@@ -543,7 +543,7 @@ def build(lang):
 </script>
 <script>var HY_STORY_ID="welcome-back-first-love";var HY_PAGE_LANG="{lang}";document.documentElement.className+=" wb-js";</script>
 <script src="/hy-story.js"></script>
-<script>gtag("set",{{content_group:"story",work:"welcome-back-first-love",page_lang:"{lang}",page_title:"追劇|歡迎回來，初戀。|十年前後回憶翻面卡"}});</script>
+<script>gtag("set",{{content_group:"story",work:"welcome-back-first-love",page_lang:"{lang}",page_title:"story|追劇互動頁|歡迎回來，初戀。|十年前後回憶翻面卡"}});</script>
 
 <title>{esc(t['title'])}</title>
 <meta name="description" content="{esc(t['desc'])}">
