@@ -518,16 +518,6 @@ def build(lang):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Travelpayouts Drive（放在 head 最前面） -->
-<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
-  (function () {{
-      var script = document.createElement("script");
-      script.async = 1;
-      script.setAttribute("data-cmp-ab","2");
-      script.src = 'https://emrld.ltd/NTc4NjI0.js?t=578624';
-      document.head.appendChild(script);
-  }})();
-</script>
 <!-- Google AdSense（只有手動廣告：不帶 ?client=） -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){{document.querySelectorAll('a[href]').forEach(function(a){{a.setAttribute('data-google-vignette','false')}})}});</script>

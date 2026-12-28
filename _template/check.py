@@ -1,4 +1,4 @@
-"""上線前檢查：每一頁都要有 Travelpayouts Drive、AdSense、手動廣告格、GA4 故事事件、og:image、spec-version，sitemap 有收錄、沒有 href="#" 空連結、聯盟連結都有 data-cta。
+"""上線前檢查：每一頁都要有 AdSense、手動廣告格、GA4 故事事件、og:image、spec-version，sitemap 有收錄、沒有 href="#" 空連結、聯盟連結都有 data-cta。
 作品頁（books／drama／comics 底下）不開自動廣告：AdSense 載入碼不帶 ?client=，連結有 vignette 標記；只有首頁開自動廣告。
 舊網址轉址頁（有 meta refresh）不檢查。
 用法：在 story-home 資料夾裡執行  python3 _template/check.py
@@ -6,7 +6,6 @@
 import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKS = {
-    'Travelpayouts Drive': 'emrld.ltd/NTc4NjI0.js',
     'AdSense 腳本': 'pagead/js/adsbygoogle.js',
     'GA4': 'G-ZQZHTYTRMQ',
     'GA4 跨子網域': '.knittinghiyori.com',
