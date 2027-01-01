@@ -51,10 +51,12 @@ python3 _template/check.py
 
 **② 首屏拍立得**：`.reel-track` 裡有**兩份完全一樣**的清單，跑馬燈靠這兩份無縫接回去，所以新增時**兩份都要各加一張**。
 
+劇照先縮成短邊 512 像素的 WebP（品質 80，約 20～50 KB），存成 `assets/stills/作品英文名-drama-still.webp` 再用。不要直接放主站的原圖，原圖一張可能超過 1 MB，手機會很慢。
+
 ```html
 <a class="pola" href="#w-你的代號" style="--thread:var(--m-sage); --tilt:1.6deg; --d:1.3s">
   <span class="pola-shot">
-    <img src="劇照網址" alt="《作品名》劇照" loading="lazy" decoding="async">
+    <img src="/assets/stills/作品英文名-drama-still.webp" alt="《作品名》劇照" loading="lazy" decoding="async">
     <i class="dev"></i>
   </span>
   <span class="pola-cap"><b class="pola-name">作品名</b><span class="pola-by">原著：作者名</span></span>
