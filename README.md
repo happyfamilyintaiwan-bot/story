@@ -17,7 +17,7 @@
 
 1. 複製 `_template/index.html` 到新資料夾，例如 `新作品英文網址/index.html`。開頭的 Travelpayouts Drive、AdSense、頁尾廣告格已經放好，**不要刪**。
 2. 分享預覽圖存成同一個資料夾的 `og.jpg`（1200×630）。
-3. 首頁加卡片、拍立得（見下方「新增一部作品」）。
+3. 首頁加卡片、拍立得（見下方「新增一部作品」）。加好後跑 `python3 _template/home_fonts.py`，把新標題的字加進首頁字型。
 4. `sitemap.xml` 加一組 `<url>`，首頁那筆的 `lastmod` 也改成今天。
 5. 上線前在這個資料夾裡跑一次檢查，全部 ✅ 才推：
 

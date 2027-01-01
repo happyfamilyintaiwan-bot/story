@@ -70,6 +70,11 @@ for p in pages:
     for a in re.findall(r'<a\s[^>]*href="https?://[^"]*(?:shopee\.|shp\.ee|klook\.|kkday\.|agoda\.|booking\.com|trip\.com)[^>]*>', s):
         if 'data-cta' not in a:
             miss.append('聯盟連結沒加 data-cta（' + re.search(r'href="([^"]{0,40})', a).group(1) + '）')
+    if rel == 'index.html':
+        sys.path.insert(0, os.path.join(ROOT, '_template'))
+        import home_fonts
+        if home_fonts.lacking():
+            miss.append('標題字型缺「' + home_fonts.lacking() + '」，請跑 python3 _template/home_fonts.py')
     print(('✅ ' if not miss else '❌ ') + rel + ('' if not miss else '　缺：' + '、'.join(miss)))
     bad += bool(miss)
 print(f'\n共 {len(pages)} 頁，{bad} 頁有問題')
